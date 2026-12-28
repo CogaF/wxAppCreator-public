@@ -1,0 +1,21 @@
+{
+  "id": "cpp_httplib",
+  "name": "cpp-httplib",
+  "version": "0.18+",
+  "license": "MIT",
+  "url": "https://github.com/yhirose/cpp-httplib.git",
+  "envVar": "VC_CPP_HTTPLIB",
+  "folder": "cpp_httplib",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ],
+  "buildType": "header-only",
+  "systemLibs": [
+    "ws2_32.lib",
+    "crypt32.lib"
+  ]
+}

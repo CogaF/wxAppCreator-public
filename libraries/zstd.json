@@ -1,0 +1,19 @@
+{
+  "id": "zstd",
+  "name": "Zstandard",
+  "version": "1.5.7",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/facebook/zstd",
+  "envVar": "VC_ZSTD",
+  "folder": "zstd",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "zstd.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

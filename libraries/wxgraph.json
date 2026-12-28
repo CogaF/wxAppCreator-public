@@ -1,0 +1,19 @@
+{
+  "id": "wxgraph",
+  "name": "wxGraph",
+  "version": "1.0.0",
+  "license": "LGPL-3.0-or-later",
+  "url": "https://github.com/CogaF/wxAppCreator",
+  "envVar": "VC_WXGRAPH",
+  "folder": "wxGraph",
+  "includeDir": "include",
+  "libDir": "$(DepConfig)/$(ArchShort)/$(WxGraphKind)",
+  "libs": [
+    "wxGraph.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

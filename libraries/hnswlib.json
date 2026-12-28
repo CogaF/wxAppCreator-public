@@ -1,0 +1,17 @@
+{
+  "id": "hnswlib",
+  "name": "hnswlib",
+  "version": "0.8+",
+  "license": "Apache-2.0",
+  "url": "https://github.com/nmslib/hnswlib.git",
+  "envVar": "VC_HNSWLIB",
+  "folder": "hnswlib",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ],
+  "buildType": "header-only"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Ceres Solver",
+  "category": "Math",
+  "description": "Non-linear least squares solver and parameter optimizer powered by Eigen.",
+  "default": false,
+  "libraries": [
+    "ceres"
+  ],
+  "defines": [
+    "APP_WITH_CERES"
+  ]
+}

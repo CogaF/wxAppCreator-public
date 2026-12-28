@@ -1,0 +1,12 @@
+{
+  "name": "Single Instance Guard",
+  "category": "App",
+  "description": "Prevents launching a second copy of the application.",
+  "default": true,
+  "defines": [
+    "APP_WITH_SINGLE_INSTANCE"
+  ],
+  "files": [
+    "include/SingleInstance.h"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "libusb-1.0 USB Access",
+  "category": "Hardware",
+  "description": "Cross-platform user-space USB device access.",
+  "default": false,
+  "libraries": [
+    "libusb"
+  ],
+  "defines": [
+    "APP_WITH_LIBUSB"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Linear Algebra & Tensors (Eigen)",
+  "category": "Math",
+  "description": "MPL-2.0 header-only C++ template library for matrices, eigenvalues, SVD, solvers, and tensors.",
+  "default": true,
+  "libraries": [
+    "eigen"
+  ],
+  "defines": [
+    "APP_WITH_EIGEN"
+  ]
+}

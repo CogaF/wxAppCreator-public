@@ -1,0 +1,22 @@
+{
+  "name": "GraphPanel (2D XY Plot)",
+  "category": "GUI",
+  "description": "Double-buffered 2D XY plot with zoom/pan, hover readout, decimation, and log-X.",
+  "default": false,
+  "defines": [
+    "APP_WITH_GRAPH2D"
+  ],
+  "files": [
+    "include/GraphPanel.h",
+    "include/GraphRangeDialog.h",
+    "include/Id.h",
+    "include/LogViewer.h",
+    "include/MyGraphicDataCollector.h",
+    "include/mUtils.h",
+    "src/GraphPanel.cpp",
+    "src/GraphRangeDialog.cpp",
+    "src/LogViewer.cpp",
+    "src/MyGraphicDataCollector.cpp",
+    "src/mUtils.cpp"
+  ]
+}

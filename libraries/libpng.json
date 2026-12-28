@@ -1,0 +1,22 @@
+{
+  "id": "libpng",
+  "name": "libpng",
+  "version": "1.6+",
+  "license": "libpng-2.0",
+  "url": "https://github.com/pnggroup/libpng",
+  "envVar": "VC_LIBPNG",
+  "folder": "libpng",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "libpng.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "requires": [
+    "zlib"
+  ]
+}

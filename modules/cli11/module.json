@@ -1,0 +1,12 @@
+{
+  "name": "CLI11",
+  "category": "Core",
+  "description": "Feature-rich C++20 command line parser supporting subcommands, flags, and config files.",
+  "default": false,
+  "libraries": [
+    "cli11"
+  ],
+  "defines": [
+    "APP_WITH_CLI11"
+  ]
+}

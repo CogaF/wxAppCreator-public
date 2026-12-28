@@ -1,0 +1,19 @@
+{
+  "id": "muparser",
+  "name": "muParser",
+  "version": "2.3.6",
+  "license": "BSD-2-Clause",
+  "url": "https://github.com/beltoforion/muparser",
+  "envVar": "VC_MUPARSER",
+  "folder": "muparser",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "muparser.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

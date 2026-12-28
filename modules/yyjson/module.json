@@ -1,0 +1,12 @@
+{
+  "name": "High-Speed JSON (yyjson)",
+  "category": "Data",
+  "description": "Ultra-fast C99 JSON reader/writer (static + DLL).",
+  "default": true,
+  "libraries": [
+    "yyjson"
+  ],
+  "defines": [
+    "APP_WITH_YYJSON"
+  ]
+}

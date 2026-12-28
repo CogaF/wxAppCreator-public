@@ -1,0 +1,12 @@
+{
+  "name": "Abseil C++",
+  "category": "Core",
+  "description": "Google Abseil common C++ libraries: flat_hash_map, btree, Status/StatusOr, str_format.",
+  "default": false,
+  "libraries": [
+    "abseil"
+  ],
+  "defines": [
+    "APP_WITH_ABSEIL"
+  ]
+}

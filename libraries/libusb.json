@@ -1,0 +1,20 @@
+{
+  "id": "libusb",
+  "name": "libusb",
+  "version": "1.0.27",
+  "license": "LGPL-2.1-or-later",
+  "url": "https://libusb.info/",
+  "envVar": "VC_LIBUSB",
+  "folder": "libusb",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "defaultLink": "dynamic",
+  "libs": [
+    "libusb-1.0.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "vcpkg"
+  ]
+}

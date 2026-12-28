@@ -1,0 +1,25 @@
+{
+  "id": "sdl3",
+  "name": "SDL3",
+  "version": "3.2+",
+  "license": "Zlib",
+  "url": "https://github.com/libsdl-org/SDL.git",
+  "envVar": "VC_SDL3",
+  "folder": "sdl3",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "SDL3.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "systemLibs": [
+    "winmm.lib",
+    "imm32.lib",
+    "version.lib",
+    "setupapi.lib"
+  ]
+}

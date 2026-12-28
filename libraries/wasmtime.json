@@ -1,0 +1,23 @@
+{
+  "id": "wasmtime",
+  "name": "Wasmtime C/C++ API",
+  "version": "29.0+",
+  "license": "Apache-2.0",
+  "url": "https://github.com/bytecodealliance/wasmtime",
+  "envVar": "VC_WASMTIME",
+  "folder": "wasmtime",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "wasmtime.dll.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "dlls": [
+    "wasmtime.dll"
+  ],
+  "x64Only": true
+}

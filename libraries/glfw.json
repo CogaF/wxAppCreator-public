@@ -1,0 +1,25 @@
+{
+  "id": "glfw",
+  "name": "GLFW (OpenGL Window & Input)",
+  "version": "3.4+",
+  "license": "Zlib",
+  "url": "https://github.com/glfw/glfw.git",
+  "envVar": "VC_GLFW",
+  "folder": "glfw",
+  "includeDir": "include",
+  "libDir": "$(Platform)/$(Configuration)/lib",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "systemLibs": [
+    "opengl32.lib",
+    "gdi32.lib",
+    "user32.lib",
+    "shell32.lib"
+  ]
+}

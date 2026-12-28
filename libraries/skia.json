@@ -1,0 +1,19 @@
+{
+  "id": "skia",
+  "name": "Skia",
+  "version": "m124+",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/aseprite/skia",
+  "envVar": "VC_SKIA",
+  "folder": "skia",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "skia.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

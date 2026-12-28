@@ -1,0 +1,16 @@
+{
+  "id": "nlohmann_json",
+  "name": "nlohmann/json",
+  "version": "3.11+",
+  "license": "MIT",
+  "url": "https://github.com/nlohmann/json",
+  "envVar": "VC_NLOHMANN_JSON",
+  "folder": "nlohmann_json",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ]
+}

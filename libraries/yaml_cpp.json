@@ -1,0 +1,19 @@
+{
+  "id": "yaml_cpp",
+  "name": "yaml-cpp",
+  "version": "0.8+",
+  "license": "MIT",
+  "url": "https://github.com/jbeder/yaml-cpp.git",
+  "envVar": "VC_YAML_CPP",
+  "folder": "yaml_cpp",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "yaml-cpp.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

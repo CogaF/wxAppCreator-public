@@ -1,0 +1,21 @@
+{
+  "name": "Checksums & File Tools",
+  "category": "Files",
+  "description": "Streaming CRC8-64, Adler32, MD5, SHA1-512, file compare/split/join/shred.",
+  "default": true,
+  "defines": [
+    "APP_WITH_CHECKSUMS"
+  ],
+  "files": [
+    "include/ByteSource.h",
+    "include/Checksum.h",
+    "include/Document.h",
+    "include/FileTools.h",
+    "include/Platform.h",
+    "src/ByteSource.cpp",
+    "src/Checksum.cpp",
+    "src/Document.cpp",
+    "src/FileTools.cpp",
+    "src/PlatformFs.cpp"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Math Toolkit (ExprTk)",
+  "category": "Math",
+  "description": "MIT single-header C++ expression evaluator with derivatives, integrals, vectors, and multi-statement formulas.",
+  "default": true,
+  "libraries": [
+    "exprtk"
+  ],
+  "defines": [
+    "APP_WITH_EXPRTK"
+  ]
+}

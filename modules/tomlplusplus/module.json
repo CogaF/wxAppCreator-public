@@ -1,0 +1,12 @@
+{
+  "name": "toml++",
+  "category": "Formats",
+  "description": "Header-only TOML v1.0 parser and serializer for modern C++.",
+  "default": false,
+  "libraries": [
+    "tomlplusplus"
+  ],
+  "defines": [
+    "APP_WITH_TOMLPLUSPLUS"
+  ]
+}

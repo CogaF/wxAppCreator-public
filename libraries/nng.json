@@ -1,0 +1,24 @@
+{
+  "id": "nng",
+  "name": "NNG (nanomsg-next-gen)",
+  "version": "1.10+",
+  "license": "MIT",
+  "url": "https://github.com/nanomsg/nng.git",
+  "envVar": "VC_NNG",
+  "folder": "nng",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "nng.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "systemLibs": [
+    "ws2_32.lib",
+    "advapi32.lib",
+    "iphlpapi.lib"
+  ]
+}

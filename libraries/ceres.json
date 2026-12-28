@@ -1,0 +1,22 @@
+{
+  "id": "ceres",
+  "name": "Ceres Solver",
+  "version": "2.2+",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/ceres-solver/ceres-solver.git",
+  "envVar": "VC_CERES",
+  "folder": "ceres",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "requires": [
+    "eigen"
+  ]
+}

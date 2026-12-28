@@ -1,0 +1,12 @@
+{
+  "name": "SDL3",
+  "category": "Graphics & UI",
+  "description": "Simple DirectMedia Layer 3: cross-platform GPU, window, input, and audio abstraction.",
+  "default": false,
+  "libraries": [
+    "sdl3"
+  ],
+  "defines": [
+    "APP_WITH_SDL3"
+  ]
+}

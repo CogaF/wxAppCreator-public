@@ -1,0 +1,19 @@
+{
+  "id": "libsodium",
+  "name": "libsodium",
+  "version": "1.0.20",
+  "license": "ISC",
+  "url": "https://doc.libsodium.org/",
+  "envVar": "VC_SODIUM",
+  "folder": "libsodium",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "libsodium.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "vcpkg"
+  ]
+}

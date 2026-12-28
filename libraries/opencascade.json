@@ -1,0 +1,20 @@
+{
+  "id": "opencascade",
+  "name": "OpenCASCADE (OCCT)",
+  "version": "7.8+",
+  "license": "LGPL-2.1",
+  "url": "https://github.com/Open-Cascade-SAS/OCCT.git",
+  "envVar": "VC_OPENCASCADE",
+  "folder": "opencascade",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "x64Only": true
+}

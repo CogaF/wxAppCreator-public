@@ -1,0 +1,12 @@
+{
+  "name": "XML & XPath (pugixml)",
+  "category": "Data",
+  "description": "Fast DOM XML parser, writer, and XPath 1.0 query engine.",
+  "default": true,
+  "libraries": [
+    "pugixml"
+  ],
+  "defines": [
+    "APP_WITH_PUGIXML"
+  ]
+}

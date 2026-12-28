@@ -1,0 +1,17 @@
+{
+  "id": "cli11",
+  "name": "CLI11",
+  "version": "2.4+",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/CLIUtils/CLI11.git",
+  "envVar": "VC_CLI11",
+  "folder": "cli11",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ],
+  "buildType": "header-only"
+}

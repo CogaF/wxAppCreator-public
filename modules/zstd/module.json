@@ -1,0 +1,12 @@
+{
+  "name": "Zstandard Compression (zstd)",
+  "category": "Data",
+  "description": "Fast high-ratio Zstandard compression/decompression engine.",
+  "default": true,
+  "libraries": [
+    "zstd"
+  ],
+  "defines": [
+    "APP_WITH_ZSTD"
+  ]
+}

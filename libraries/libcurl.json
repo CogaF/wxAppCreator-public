@@ -1,0 +1,27 @@
+{
+  "id": "libcurl",
+  "name": "libcurl (Schannel)",
+  "version": "8.12+",
+  "license": "curl",
+  "url": "https://github.com/curl/curl",
+  "envVar": "VC_CURL",
+  "folder": "libcurl",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "libcurl.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "systemLibs": [
+    "ws2_32.lib",
+    "crypt32.lib",
+    "secur32.lib",
+    "iphlpapi.lib",
+    "wldap32.lib",
+    "normaliz.lib"
+  ]
+}

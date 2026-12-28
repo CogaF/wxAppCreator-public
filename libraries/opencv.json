@@ -1,0 +1,19 @@
+{
+  "id": "opencv",
+  "name": "OpenCV",
+  "version": "4.10+",
+  "license": "Apache-2.0",
+  "url": "https://github.com/opencv/opencv.git",
+  "envVar": "VC_OPENCV",
+  "folder": "opencv",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

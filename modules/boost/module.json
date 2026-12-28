@@ -1,0 +1,12 @@
+{
+  "name": "Boost C++ Libraries",
+  "category": "Core",
+  "description": "Peer-reviewed portable C++ source libraries.",
+  "default": false,
+  "libraries": [
+    "boost"
+  ],
+  "defines": [
+    "APP_WITH_BOOST"
+  ]
+}

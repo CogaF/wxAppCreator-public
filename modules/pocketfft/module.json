@@ -1,0 +1,12 @@
+{
+  "name": "Spectral FFT (pocketfft)",
+  "category": "Math",
+  "description": "Header-only multi-dimensional & real-to-complex FFT library.",
+  "default": true,
+  "libraries": [
+    "pocketfft"
+  ],
+  "defines": [
+    "APP_WITH_POCKETFFT"
+  ]
+}

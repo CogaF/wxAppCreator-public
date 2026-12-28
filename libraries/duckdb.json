@@ -1,0 +1,23 @@
+{
+  "id": "duckdb",
+  "name": "DuckDB",
+  "version": "1.2+",
+  "license": "MIT",
+  "url": "https://github.com/duckdb/duckdb",
+  "envVar": "VC_DUCKDB",
+  "folder": "duckdb",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "duckdb.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "dlls": [
+    "duckdb.dll"
+  ],
+  "x64Only": true
+}

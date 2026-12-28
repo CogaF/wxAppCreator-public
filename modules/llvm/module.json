@@ -1,0 +1,12 @@
+{
+  "name": "LLVM Core",
+  "category": "Compilers & VM",
+  "description": "Modular compiler and toolchain infrastructure (very large build; X86 target).",
+  "default": false,
+  "libraries": [
+    "llvm"
+  ],
+  "defines": [
+    "APP_WITH_LLVM"
+  ]
+}

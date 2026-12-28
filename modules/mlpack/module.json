@@ -1,0 +1,12 @@
+{
+  "name": "mlpack",
+  "category": "AI & ML",
+  "description": "Fast, flexible header-only C++ machine learning library (bundled with Armadillo & Ensmallen headers).",
+  "default": false,
+  "libraries": [
+    "mlpack"
+  ],
+  "defines": [
+    "APP_WITH_MLPACK"
+  ]
+}

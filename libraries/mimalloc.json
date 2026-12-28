@@ -1,0 +1,19 @@
+{
+  "id": "mimalloc",
+  "name": "mimalloc",
+  "version": "2.1+",
+  "license": "MIT",
+  "url": "https://github.com/microsoft/mimalloc.git",
+  "envVar": "VC_MIMALLOC",
+  "folder": "mimalloc",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "mimalloc.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "flatbuffers",
+  "name": "FlatBuffers",
+  "version": "25.1+",
+  "license": "Apache-2.0",
+  "url": "https://github.com/google/flatbuffers.git",
+  "envVar": "VC_FLATBUFFERS",
+  "folder": "flatbuffers",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "flatbuffers.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

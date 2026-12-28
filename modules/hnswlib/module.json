@@ -1,0 +1,12 @@
+{
+  "name": "hnswlib",
+  "category": "AI & ML",
+  "description": "Header-only fast approximate nearest neighbor vector search (HNSW) for local RAG.",
+  "default": false,
+  "libraries": [
+    "hnswlib"
+  ],
+  "defines": [
+    "APP_WITH_HNSWLIB"
+  ]
+}

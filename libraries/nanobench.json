@@ -1,0 +1,17 @@
+{
+  "id": "nanobench",
+  "name": "nanobench",
+  "version": "4.3+",
+  "license": "MIT",
+  "url": "https://github.com/martinus/nanobench.git",
+  "envVar": "VC_NANOBENCH",
+  "folder": "nanobench",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ],
+  "buildType": "header-only"
+}

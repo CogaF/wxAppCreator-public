@@ -1,0 +1,12 @@
+{
+  "name": "Eclipse Paho MQTT C++",
+  "category": "Protocols",
+  "description": "Eclipse Paho MQTT C + C++ client libraries for IoT and telemetry brokers.",
+  "default": false,
+  "libraries": [
+    "paho_mqtt"
+  ],
+  "defines": [
+    "APP_WITH_PAHO_MQTT"
+  ]
+}

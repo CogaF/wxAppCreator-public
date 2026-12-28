@@ -1,0 +1,12 @@
+{
+  "name": "oneTBB (Thread Building Blocks)",
+  "category": "Concurrency",
+  "description": "Intel oneAPI Threading Building Blocks: parallel algorithms, task arena, concurrent containers.",
+  "default": false,
+  "libraries": [
+    "onetbb"
+  ],
+  "defines": [
+    "APP_WITH_ONETBB"
+  ]
+}

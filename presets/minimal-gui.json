@@ -1,0 +1,16 @@
+{
+  "appName": "Minimal App",
+  "identifier": "MinimalApp",
+  "destination": "./out/MinimalApp",
+  "licenseSpdx": "LicenseRef-Proprietary",
+  "theme": "system",
+  "accentHex": "#2563EB",
+  "builds": [
+    "Debug|x64",
+    "Release|x64"
+  ],
+  "languages": [
+    "en"
+  ],
+  "includeInstaller": false
+}

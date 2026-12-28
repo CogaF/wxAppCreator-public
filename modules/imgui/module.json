@@ -1,0 +1,12 @@
+{
+  "name": "Dear ImGui",
+  "category": "Graphics & UI",
+  "description": "Bloat-free immediate-mode GUI toolkit with Win32, OpenGL3, and DX11 backends.",
+  "default": false,
+  "libraries": [
+    "imgui"
+  ],
+  "defines": [
+    "APP_WITH_IMGUI"
+  ]
+}

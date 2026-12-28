@@ -1,0 +1,20 @@
+{
+  "id": "abseil",
+  "name": "Abseil C++",
+  "version": "20250127+",
+  "license": "Apache-2.0",
+  "url": "https://github.com/abseil/abseil-cpp.git",
+  "envVar": "VC_ABSEIL",
+  "folder": "abseil",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "x64Only": true
+}

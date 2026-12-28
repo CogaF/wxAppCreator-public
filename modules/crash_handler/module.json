@@ -1,0 +1,12 @@
+{
+  "name": "Crash Minidump Handler",
+  "category": "Diagnostics",
+  "description": "Writes a .dmp minidump on unhandled Windows exceptions (no external deps).",
+  "default": true,
+  "defines": [
+    "APP_WITH_CRASH_HANDLER"
+  ],
+  "files": [
+    "include/CrashHandler.h"
+  ]
+}

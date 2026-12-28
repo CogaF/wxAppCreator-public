@@ -1,0 +1,24 @@
+{
+  "id": "yara",
+  "name": "YARA (libyara)",
+  "version": "4.5+",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/VirusTotal/yara.git",
+  "envVar": "VC_YARA",
+  "folder": "yara",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "libyara64.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "systemLibs": [
+    "advapi32.lib",
+    "ws2_32.lib",
+    "crypt32.lib"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "grpc",
+  "name": "gRPC C++",
+  "version": "1.68+",
+  "license": "Apache-2.0",
+  "url": "https://github.com/grpc/grpc.git",
+  "envVar": "VC_GRPC",
+  "folder": "grpc",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "systemLibs": [
+    "ws2_32.lib",
+    "crypt32.lib"
+  ],
+  "x64Only": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "blend2d",
+  "name": "Blend2D",
+  "version": "0.11+",
+  "license": "Zlib",
+  "url": "https://github.com/blend2d/blend2d.git",
+  "envVar": "VC_BLEND2D",
+  "folder": "blend2d",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "blend2d.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

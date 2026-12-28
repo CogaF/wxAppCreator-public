@@ -1,0 +1,17 @@
+{
+  "name": "Offline License Validator (Ed25519)",
+  "category": "Security",
+  "description": "Signed offline .lic validator with OS machine ID binding.",
+  "default": false,
+  "defines": [
+    "APP_WITH_OFFLINE_LICENSE"
+  ],
+  "files": [
+    "include/Ed25519.h",
+    "include/License.h",
+    "include/MachineId.h",
+    "src/Ed25519.cpp",
+    "src/License.cpp",
+    "src/MachineId.cpp"
+  ]
+}

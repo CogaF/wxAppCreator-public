@@ -1,0 +1,12 @@
+{
+  "name": "FlatBuffers",
+  "category": "Formats",
+  "description": "Memory-efficient zero-copy binary serialization library.",
+  "default": false,
+  "libraries": [
+    "flatbuffers"
+  ],
+  "defines": [
+    "APP_WITH_FLATBUFFERS"
+  ]
+}

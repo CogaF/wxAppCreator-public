@@ -1,0 +1,17 @@
+{
+  "name": "TrendChart (Live Multi-Series Plot)",
+  "category": "GUI",
+  "description": "Live multi-series time chart with dual Y-axis, A/B cursors, pan/zoom, PNG/CSV export.",
+  "default": false,
+  "defines": [
+    "APP_WITH_TRENDCHART"
+  ],
+  "files": [
+    "include/Trace.h",
+    "include/TrendChart.h",
+    "include/UiKit.h",
+    "src/Trace.cpp",
+    "src/TrendChart.cpp",
+    "src/UiKit.cpp"
+  ]
+}

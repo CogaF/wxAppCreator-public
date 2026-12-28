@@ -1,0 +1,19 @@
+{
+  "id": "libjpeg",
+  "name": "libjpeg-turbo",
+  "version": "3.1+",
+  "license": "IJG",
+  "url": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+  "envVar": "VC_LIBJPEG",
+  "folder": "libjpeg",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "jpeg.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

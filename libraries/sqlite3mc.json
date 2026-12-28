@@ -1,0 +1,20 @@
+{
+  "id": "sqlite3mc",
+  "name": "SQLite3 Multiple Ciphers",
+  "version": "2.0.0",
+  "license": "MIT",
+  "url": "https://utelle.github.io/SQLite3MultipleCiphers/",
+  "envVar": "VC_SQLITE_3MC",
+  "folder": "SQLite3MC",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "sqlite3mc.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources",
+    "vcpkg"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "gRPC C++",
+  "category": "Networking",
+  "description": "High-performance open-source universal RPC framework (long build; includes bundled third-party stack).",
+  "default": false,
+  "libraries": [
+    "grpc"
+  ],
+  "defines": [
+    "APP_WITH_GRPC"
+  ]
+}

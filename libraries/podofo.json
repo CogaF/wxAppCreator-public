@@ -1,0 +1,23 @@
+{
+  "id": "podofo",
+  "name": "PoDoFo",
+  "version": "1.0.0",
+  "license": "LGPL-2.0-or-later",
+  "url": "https://podofo.github.io/",
+  "envVar": "VC_PODOFO",
+  "folder": "podofo",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "defaultLink": "dynamic",
+  "libs": [
+    "podofo.lib"
+  ],
+  "requires": [
+    "openssl"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "vcpkg"
+  ]
+}

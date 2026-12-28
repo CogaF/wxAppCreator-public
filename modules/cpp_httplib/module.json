@@ -1,0 +1,12 @@
+{
+  "name": "cpp-httplib",
+  "category": "Networking",
+  "description": "Single-header C++ HTTP/HTTPS server and client library.",
+  "default": false,
+  "libraries": [
+    "cpp_httplib"
+  ],
+  "defines": [
+    "APP_WITH_CPP_HTTPLIB"
+  ]
+}

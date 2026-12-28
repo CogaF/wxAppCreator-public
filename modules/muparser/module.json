@@ -1,0 +1,12 @@
+{
+  "name": "Math Parser (muParser)",
+  "category": "Math",
+  "description": "Fast bytecode C++ math expression parser supporting both static (.lib) and dynamic (.dll) linking on x86/x64.",
+  "default": true,
+  "libraries": [
+    "muparser"
+  ],
+  "defines": [
+    "APP_WITH_MUPARSER"
+  ]
+}

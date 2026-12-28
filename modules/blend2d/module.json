@@ -1,0 +1,12 @@
+{
+  "name": "Blend2D",
+  "category": "Graphics & UI",
+  "description": "JIT-compiled high-performance 2D vector graphics engine.",
+  "default": false,
+  "libraries": [
+    "blend2d"
+  ],
+  "defines": [
+    "APP_WITH_BLEND2D"
+  ]
+}

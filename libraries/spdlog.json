@@ -1,0 +1,19 @@
+{
+  "id": "spdlog",
+  "name": "spdlog",
+  "version": "1.15+",
+  "license": "MIT",
+  "url": "https://github.com/gabime/spdlog",
+  "envVar": "VC_SPDLOG",
+  "folder": "spdlog",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "spdlog.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "onetbb",
+  "name": "oneTBB (Thread Building Blocks)",
+  "version": "2022.0+",
+  "license": "Apache-2.0",
+  "url": "https://github.com/oneapi-src/oneTBB.git",
+  "envVar": "VC_TBB",
+  "folder": "onetbb",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "tbb12.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

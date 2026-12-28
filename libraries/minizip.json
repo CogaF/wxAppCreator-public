@@ -1,0 +1,22 @@
+{
+  "id": "minizip",
+  "name": "minizip-ng",
+  "version": "4.0+",
+  "license": "Zlib",
+  "url": "https://github.com/zlib-ng/minizip-ng",
+  "envVar": "VC_MINIZIP",
+  "folder": "minizip",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "minizip.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "requires": [
+    "zlib"
+  ]
+}

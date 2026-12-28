@@ -1,0 +1,13 @@
+{
+  "name": "Error Report Dialog",
+  "category": "GUI",
+  "description": "Copyable diagnostic error dialog with secrets scrubbed.",
+  "default": true,
+  "defines": [
+    "APP_WITH_ERROR_REPORT"
+  ],
+  "files": [
+    "include/ErrorReport.h",
+    "src/ErrorReport.cpp"
+  ]
+}

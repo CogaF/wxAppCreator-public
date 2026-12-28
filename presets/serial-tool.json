@@ -1,0 +1,18 @@
+{
+  "appName": "Serial Tool",
+  "identifier": "SerialTool",
+  "destination": "./out/SerialTool",
+  "licenseSpdx": "LicenseRef-Proprietary",
+  "theme": "dark",
+  "accentHex": "#0EA5E9",
+  "builds": [
+    "Debug|x64",
+    "Release|x64",
+    "Release_DLL|x64"
+  ],
+  "languages": [
+    "en",
+    "it"
+  ],
+  "includeInstaller": true
+}

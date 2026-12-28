@@ -1,0 +1,13 @@
+{
+  "name": "Rotating File Logger",
+  "category": "Diagnostics",
+  "description": "Size and daily rotating .log/.csv logger with automatic pruning.",
+  "default": true,
+  "defines": [
+    "APP_WITH_ROTATING_LOG"
+  ],
+  "files": [
+    "include/RotatingLog.h",
+    "src/RotatingLog.cpp"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Modbus RTU/TCP (nanoMODBUS)",
+  "category": "Hardware",
+  "description": "Compact C Modbus RTU and TCP client/server library.",
+  "default": true,
+  "libraries": [
+    "nanomodbus"
+  ],
+  "defines": [
+    "APP_WITH_NANOMODBUS"
+  ]
+}

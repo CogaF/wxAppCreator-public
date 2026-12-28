@@ -1,0 +1,12 @@
+{
+  "name": "AsmJit",
+  "category": "Compilers & VM",
+  "description": "Machine code x86/x64 runtime assembler & JIT compiler for C++.",
+  "default": false,
+  "libraries": [
+    "asmjit"
+  ],
+  "defines": [
+    "APP_WITH_ASMJIT"
+  ]
+}

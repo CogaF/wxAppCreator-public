@@ -1,0 +1,12 @@
+{
+  "name": "Protocol Buffers",
+  "category": "Formats",
+  "description": "Google compact binary structured data serialization library + protoc compiler.",
+  "default": false,
+  "libraries": [
+    "protobuf"
+  ],
+  "defines": [
+    "APP_WITH_PROTOBUF"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "whisper.cpp",
+  "category": "AI & ML",
+  "description": "High-performance local speech-to-text inference port of OpenAI Whisper in C/C++.",
+  "default": false,
+  "libraries": [
+    "whisper_cpp"
+  ],
+  "defines": [
+    "APP_WITH_WHISPER_CPP"
+  ]
+}

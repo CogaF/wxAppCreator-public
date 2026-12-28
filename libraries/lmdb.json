@@ -1,0 +1,19 @@
+{
+  "id": "lmdb",
+  "name": "LMDB",
+  "version": "0.9.33",
+  "license": "OpenLDAP-2.8",
+  "url": "https://github.com/LMDB/lmdb.git",
+  "envVar": "VC_LMDB",
+  "folder": "lmdb",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "lmdb.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

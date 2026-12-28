@@ -1,0 +1,12 @@
+{
+  "name": "OpenSSL (TLS & Cryptography)",
+  "category": "Crypto & Security",
+  "description": "Industry-standard TLS/SSL, X.509, EVP cipher, and cryptographic primitives.",
+  "default": false,
+  "libraries": [
+    "openssl"
+  ],
+  "defines": [
+    "APP_WITH_OPENSSL"
+  ]
+}

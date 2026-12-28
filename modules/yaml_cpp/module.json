@@ -1,0 +1,12 @@
+{
+  "name": "yaml-cpp",
+  "category": "Formats",
+  "description": "YAML 1.2 parser and emitter written in C++.",
+  "default": false,
+  "libraries": [
+    "yaml_cpp"
+  ],
+  "defines": [
+    "APP_WITH_YAML_CPP"
+  ]
+}

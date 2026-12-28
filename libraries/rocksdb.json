@@ -1,0 +1,24 @@
+{
+  "id": "rocksdb",
+  "name": "RocksDB",
+  "version": "9.10+",
+  "license": "Apache-2.0",
+  "url": "https://github.com/facebook/rocksdb.git",
+  "envVar": "VC_ROCKSDB",
+  "folder": "rocksdb",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "rocksdb.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "systemLibs": [
+    "rpcrt4.lib",
+    "shlwapi.lib"
+  ],
+  "x64Only": true
+}

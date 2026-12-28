@@ -1,0 +1,13 @@
+{
+  "name": "SQLite3 (Plain)",
+  "category": "Database",
+  "group": "db-backend",
+  "description": "Standard unencrypted SQLite3 database backend.",
+  "default": false,
+  "libraries": [
+    "sqlite3"
+  ],
+  "defines": [
+    "APP_WITH_SQLITE_PLAIN"
+  ]
+}

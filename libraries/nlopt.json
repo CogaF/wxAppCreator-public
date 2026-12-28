@@ -1,0 +1,19 @@
+{
+  "id": "nlopt",
+  "name": "NLopt",
+  "version": "2.9+",
+  "license": "LGPL-2.1",
+  "url": "https://github.com/stevengj/nlopt.git",
+  "envVar": "VC_NLOPT",
+  "folder": "nlopt",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "nlopt.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

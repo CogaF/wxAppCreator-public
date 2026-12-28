@@ -1,0 +1,17 @@
+{
+  "id": "doctest",
+  "name": "doctest",
+  "version": "2.4+",
+  "license": "MIT",
+  "url": "https://github.com/doctest/doctest.git",
+  "envVar": "VC_DOCTEST",
+  "folder": "doctest",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ],
+  "buildType": "header-only"
+}

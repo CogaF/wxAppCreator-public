@@ -1,0 +1,19 @@
+{
+  "id": "freetype",
+  "name": "FreeType",
+  "version": "2.13.3",
+  "license": "FTL",
+  "url": "https://freetype.org/",
+  "envVar": "VC_FREETYPE",
+  "folder": "freetype",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "freetype.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "vcpkg"
+  ]
+}

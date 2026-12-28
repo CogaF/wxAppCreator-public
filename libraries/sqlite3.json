@@ -1,0 +1,20 @@
+{
+  "id": "sqlite3",
+  "name": "SQLite3",
+  "version": "3.53.4",
+  "license": "blessing (Public-Domain)",
+  "url": "https://www.sqlite.org/",
+  "envVar": "VC_SQLITE",
+  "folder": "SQLite3",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "sqlite3.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources",
+    "vcpkg"
+  ]
+}

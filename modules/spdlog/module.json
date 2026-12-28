@@ -1,0 +1,12 @@
+{
+  "name": "Fast Async Logger (spdlog)",
+  "category": "Core",
+  "description": "Compiled high-speed rotating/sink logger (static + DLL).",
+  "default": true,
+  "libraries": [
+    "spdlog"
+  ],
+  "defines": [
+    "APP_WITH_SPDLOG"
+  ]
+}

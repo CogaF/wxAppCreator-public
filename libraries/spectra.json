@@ -1,0 +1,19 @@
+{
+  "id": "spectra",
+  "name": "Spectra",
+  "version": "1.0+",
+  "license": "MPL-2.0",
+  "url": "https://github.com/yixuan/spectra",
+  "envVar": "VC_SPECTRA",
+  "folder": "spectra",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ],
+  "requires": [
+    "eigen"
+  ]
+}

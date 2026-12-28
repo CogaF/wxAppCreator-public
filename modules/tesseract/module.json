@@ -1,0 +1,12 @@
+{
+  "name": "Tesseract OCR",
+  "category": "AI & Vision",
+  "description": "Open Source Optical Character Recognition engine (Tesseract + Leptonica).",
+  "default": false,
+  "libraries": [
+    "tesseract"
+  ],
+  "defines": [
+    "APP_WITH_TESSERACT"
+  ]
+}

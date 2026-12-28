@@ -1,0 +1,12 @@
+{
+  "name": "Serial Port & Terminal",
+  "category": "Hardware",
+  "description": "Cross-platform serial port link, monitor, auto-replies, and periodic messages.",
+  "default": true,
+  "libraries": [
+    "serial"
+  ],
+  "defines": [
+    "APP_WITH_SERIAL"
+  ]
+}

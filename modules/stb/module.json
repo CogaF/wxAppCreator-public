@@ -1,0 +1,12 @@
+{
+  "name": "Image Utilities (stb)",
+  "category": "Graphics",
+  "description": "Single-header MIT image decode, encode, and resize library.",
+  "default": true,
+  "libraries": [
+    "stb"
+  ],
+  "defines": [
+    "APP_WITH_STB"
+  ]
+}

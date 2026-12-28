@@ -1,0 +1,12 @@
+{
+  "name": "Font Rasterizer (FreeType)",
+  "category": "Graphics",
+  "description": "High-quality TrueType / OpenType glyph rasterizer (static + DLL).",
+  "default": true,
+  "libraries": [
+    "freetype"
+  ],
+  "defines": [
+    "APP_WITH_FREETYPE"
+  ]
+}

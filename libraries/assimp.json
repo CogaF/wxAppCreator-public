@@ -1,0 +1,19 @@
+{
+  "id": "assimp",
+  "name": "Assimp",
+  "version": "5.4+",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/assimp/assimp.git",
+  "envVar": "VC_ASSIMP",
+  "folder": "assimp",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "assimp.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

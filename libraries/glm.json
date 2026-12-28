@@ -1,0 +1,16 @@
+{
+  "id": "glm",
+  "name": "GLM",
+  "version": "1.0+",
+  "license": "MIT",
+  "url": "https://github.com/g-truc/glm",
+  "envVar": "VC_GLM",
+  "folder": "glm",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "HDF5 + HighFive",
+  "category": "Science & Data",
+  "description": "Hierarchical Data Format for huge multi-dimensional scientific matrices (+ HighFive C++20 headers).",
+  "default": false,
+  "libraries": [
+    "hdf5"
+  ],
+  "defines": [
+    "APP_WITH_HDF5"
+  ]
+}

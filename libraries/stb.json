@@ -1,0 +1,16 @@
+{
+  "id": "stb",
+  "name": "stb (Header-Only)",
+  "version": "latest",
+  "license": "MIT",
+  "url": "https://github.com/nothings/stb",
+  "envVar": "VC_STB",
+  "folder": "stb",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ]
+}

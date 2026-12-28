@@ -1,0 +1,17 @@
+{
+  "id": "usearch",
+  "name": "USearch",
+  "version": "2.16+",
+  "license": "Apache-2.0",
+  "url": "https://github.com/unum-cloud/usearch.git",
+  "envVar": "VC_USEARCH",
+  "folder": "usearch",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ],
+  "buildType": "header-only"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "KissFFT",
+  "category": "Math & Numerics",
+  "description": "Keep It Simple, Stupid Fast Fourier Transform library in C (supports pure-C and C++ projects; coexists cleanly with PocketFFT).",
+  "default": false,
+  "libraries": [
+    "kissfft"
+  ],
+  "defines": [
+    "APP_WITH_KISSFFT"
+  ]
+}

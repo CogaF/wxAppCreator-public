@@ -1,0 +1,12 @@
+{
+  "name": "3D Math (GLM)",
+  "category": "Math",
+  "description": "Header-only vector, matrix, quaternion, and perspective projection math.",
+  "default": true,
+  "libraries": [
+    "glm"
+  ],
+  "defines": [
+    "APP_WITH_GLM"
+  ]
+}

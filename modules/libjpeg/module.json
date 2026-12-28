@@ -1,0 +1,12 @@
+{
+  "name": "JPEG Codec (libjpeg-turbo)",
+  "category": "Graphics",
+  "description": "Fast JPEG encoder and decoder (static + DLL).",
+  "default": true,
+  "libraries": [
+    "libjpeg"
+  ],
+  "defines": [
+    "APP_WITH_LIBJPEG"
+  ]
+}

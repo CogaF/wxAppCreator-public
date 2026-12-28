@@ -1,0 +1,28 @@
+{
+  "id": "freeglut",
+  "name": "FreeGLUT (OpenGL Utility Toolkit)",
+  "version": "3.6+",
+  "license": "X-Consortium",
+  "url": "https://github.com/freeglut/freeglut.git",
+  "envVar": "VC_FREEGLUT",
+  "folder": "freeglut",
+  "includeDir": "include",
+  "libDir": "$(Platform)/$(Configuration)/lib",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "defines": [
+    "FREEGLUT_STATIC"
+  ],
+  "systemLibs": [
+    "opengl32.lib",
+    "glu32.lib",
+    "winmm.lib",
+    "gdi32.lib"
+  ]
+}

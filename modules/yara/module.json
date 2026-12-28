@@ -1,0 +1,12 @@
+{
+  "name": "YARA (libyara)",
+  "category": "Security",
+  "description": "Pattern matching & binary signature rules engine for security/RE tooling.",
+  "default": false,
+  "libraries": [
+    "yara"
+  ],
+  "defines": [
+    "APP_WITH_YARA"
+  ]
+}

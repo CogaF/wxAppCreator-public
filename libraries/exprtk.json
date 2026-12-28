@@ -1,0 +1,16 @@
+{
+  "id": "exprtk",
+  "name": "ExprTk",
+  "version": "latest",
+  "license": "MIT",
+  "url": "https://github.com/ArashPartow/exprtk",
+  "envVar": "VC_EXPRTK",
+  "folder": "exprtk",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ]
+}

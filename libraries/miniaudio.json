@@ -1,0 +1,20 @@
+{
+  "id": "miniaudio",
+  "name": "miniaudio",
+  "version": "0.11+",
+  "license": "MIT-0",
+  "url": "https://github.com/mackron/miniaudio.git",
+  "envVar": "VC_MINIAUDIO",
+  "folder": "miniaudio",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ],
+  "buildType": "header-only",
+  "systemLibs": [
+    "ole32.lib"
+  ]
+}

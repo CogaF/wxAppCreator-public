@@ -1,0 +1,19 @@
+{
+  "id": "tesseract",
+  "name": "Tesseract OCR",
+  "version": "5.5+",
+  "license": "Apache-2.0",
+  "url": "https://github.com/tesseract-ocr/tesseract.git",
+  "envVar": "VC_TESSERACT",
+  "folder": "tesseract",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

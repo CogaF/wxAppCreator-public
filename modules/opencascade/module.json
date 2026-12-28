@@ -1,0 +1,12 @@
+{
+  "name": "OpenCASCADE (OCCT)",
+  "category": "CAD & 3D",
+  "description": "3D B-Rep CAD modeling kernel, STEP/IGES import/export, and mesh algorithms (long build).",
+  "default": false,
+  "libraries": [
+    "opencascade"
+  ],
+  "defines": [
+    "APP_WITH_OPENCASCADE"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "yyjson",
+  "name": "yyjson",
+  "version": "0.10+",
+  "license": "MIT",
+  "url": "https://github.com/ibireme/yyjson",
+  "envVar": "VC_YYJSON",
+  "folder": "yyjson",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "yyjson.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "asmjit",
+  "name": "AsmJit",
+  "version": "1.17+",
+  "license": "Zlib",
+  "url": "https://github.com/asmjit/asmjit.git",
+  "envVar": "VC_ASMJIT",
+  "folder": "asmjit",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "asmjit.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

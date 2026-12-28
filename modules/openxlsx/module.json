@@ -1,0 +1,15 @@
+{
+  "name": "Excel (.xlsx OpenXLSX)",
+  "category": "Data",
+  "description": "OpenXLSX-NX modern C++17 .xlsx reader, formula/relation inspector, editor, and exporter.",
+  "default": true,
+  "libraries": [
+    "openxlsx"
+  ],
+  "defines": [
+    "APP_WITH_OPENXLSX"
+  ],
+  "systemLibs": [
+    "bcrypt.lib"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "LMDB",
+  "category": "Database",
+  "description": "Lightning Memory-Mapped Database: ultra-fast ACID transactional B+tree key-value store.",
+  "default": false,
+  "libraries": [
+    "lmdb"
+  ],
+  "defines": [
+    "APP_WITH_LMDB"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "RocksDB",
+  "category": "Database",
+  "description": "Embeddable persistent LSM-tree key-value store for fast flash/NVMe storage.",
+  "default": false,
+  "libraries": [
+    "rocksdb"
+  ],
+  "defines": [
+    "APP_WITH_ROCKSDB"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nanomodbus",
+  "name": "nanoMODBUS",
+  "version": "1.18+",
+  "license": "MIT",
+  "url": "https://github.com/debevv/nanomodbus",
+  "envVar": "VC_NANOMODBUS",
+  "folder": "nanomodbus",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "nanomodbus.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

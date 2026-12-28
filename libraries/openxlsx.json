@@ -1,0 +1,19 @@
+{
+  "id": "openxlsx",
+  "name": "OpenXLSX-NX",
+  "version": "1.12.1",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/twn39/OpenXLSX-NX",
+  "envVar": "VC_OPENXLSX",
+  "folder": "OpenXLSX",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "OpenXLSX.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

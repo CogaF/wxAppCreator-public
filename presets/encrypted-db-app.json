@@ -1,0 +1,17 @@
+{
+  "appName": "Secure Vault App",
+  "identifier": "SecureVaultApp",
+  "destination": "./out/SecureVaultApp",
+  "licenseSpdx": "LicenseRef-Proprietary",
+  "theme": "system",
+  "accentHex": "#10B981",
+  "builds": [
+    "Debug|x64",
+    "Release|x64"
+  ],
+  "languages": [
+    "en",
+    "it"
+  ],
+  "includeInstaller": true
+}

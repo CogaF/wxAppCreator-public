@@ -1,0 +1,20 @@
+{
+  "id": "serial",
+  "name": "serial (wjwwood / CogaF fork)",
+  "version": "1.2.1-cogaf",
+  "license": "MIT",
+  "url": "https://github.com/CogaF/serial",
+  "envVar": "VC_WJWWOOD_SERIAL",
+  "folder": "serial",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "serial.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources",
+    "submodule"
+  ]
+}

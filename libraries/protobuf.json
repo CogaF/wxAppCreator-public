@@ -1,0 +1,19 @@
+{
+  "id": "protobuf",
+  "name": "Protocol Buffers",
+  "version": "21.12",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/protocolbuffers/protobuf.git",
+  "envVar": "VC_PROTOBUF",
+  "folder": "protobuf",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

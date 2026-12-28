@@ -1,0 +1,12 @@
+{
+  "name": "Compression (zlib)",
+  "category": "Data",
+  "description": "Industry-standard Deflate compression library (static + DLL).",
+  "default": true,
+  "libraries": [
+    "zlib"
+  ],
+  "defines": [
+    "APP_WITH_ZLIB"
+  ]
+}

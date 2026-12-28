@@ -1,0 +1,12 @@
+{
+  "name": "Skia (Prebuilt Windows)",
+  "category": "Graphics & UI",
+  "description": "2D GPU/CPU rendering engine used by Chromium, Flutter, and Aseprite (prebuilt Windows x64 SDK).",
+  "default": false,
+  "libraries": [
+    "skia"
+  ],
+  "defines": [
+    "APP_WITH_SKIA"
+  ]
+}

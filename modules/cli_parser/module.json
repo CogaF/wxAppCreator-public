@@ -1,0 +1,13 @@
+{
+  "name": "CLI Parser & JUnit Reporter",
+  "category": "Diagnostics",
+  "description": "Command-line parser and JUnit XML test report writer.",
+  "default": true,
+  "defines": [
+    "APP_WITH_CLI_PARSER"
+  ],
+  "files": [
+    "include/Cli.h",
+    "src/Cli.cpp"
+  ]
+}

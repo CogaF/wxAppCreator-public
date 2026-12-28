@@ -1,0 +1,19 @@
+{
+  "id": "libxls",
+  "name": "libxls",
+  "version": "1.6.4",
+  "license": "BSD-2-Clause",
+  "url": "https://github.com/libxls/libxls",
+  "envVar": "VC_LIBXLS",
+  "folder": "libxls",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "xlsreader.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

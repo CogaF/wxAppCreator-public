@@ -1,0 +1,12 @@
+{
+  "name": "CGAL",
+  "category": "CAD & 3D",
+  "description": "Computational Geometry Algorithms Library (header-only C++ mode paired with Boost/Eigen).",
+  "default": false,
+  "libraries": [
+    "cgal"
+  ],
+  "defines": [
+    "APP_WITH_CGAL"
+  ]
+}

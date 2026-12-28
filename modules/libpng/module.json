@@ -1,0 +1,12 @@
+{
+  "name": "PNG Codec (libpng)",
+  "category": "Graphics",
+  "description": "Lossless PNG encoder and decoder powered by zlib.",
+  "default": true,
+  "libraries": [
+    "libpng"
+  ],
+  "defines": [
+    "APP_WITH_LIBPNG"
+  ]
+}

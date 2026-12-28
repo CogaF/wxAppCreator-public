@@ -1,0 +1,12 @@
+{
+  "name": "Legacy Excel (.xls libxls)",
+  "category": "Data",
+  "description": "libxls C reader for legacy Excel 97-2003 binary (.xls) workbooks (view-only).",
+  "default": true,
+  "libraries": [
+    "libxls"
+  ],
+  "defines": [
+    "APP_WITH_LIBXLS"
+  ]
+}

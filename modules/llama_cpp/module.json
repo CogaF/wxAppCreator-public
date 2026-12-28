@@ -1,0 +1,12 @@
+{
+  "name": "llama.cpp",
+  "category": "AI & ML",
+  "description": "Local quantized GGUF LLM and embedding inference engine in pure C/C++ (GGML).",
+  "default": false,
+  "libraries": [
+    "llama_cpp"
+  ],
+  "defines": [
+    "APP_WITH_LLAMA_CPP"
+  ]
+}

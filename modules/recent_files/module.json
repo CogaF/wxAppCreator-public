@@ -1,0 +1,12 @@
+{
+  "name": "Recent Files (MRU)",
+  "category": "App",
+  "description": "Persistent recent-files list helper for File > Open Recent.",
+  "default": true,
+  "defines": [
+    "APP_WITH_RECENT_FILES"
+  ],
+  "files": [
+    "include/RecentFiles.h"
+  ]
+}

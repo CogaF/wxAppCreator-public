@@ -1,0 +1,17 @@
+{
+  "id": "boost",
+  "name": "Boost",
+  "version": "1.86.0",
+  "license": "BSL-1.0",
+  "url": "https://www.boost.org/",
+  "envVar": "VC_BOOST",
+  "folder": "boost",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "binaries",
+    "vcpkg"
+  ]
+}

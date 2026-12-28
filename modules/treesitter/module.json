@@ -1,0 +1,12 @@
+{
+  "name": "Tree-sitter",
+  "category": "Compilers & VM",
+  "description": "Incremental syntax parsing library for IDEs, AST analyzers, and code editors.",
+  "default": false,
+  "libraries": [
+    "treesitter"
+  ],
+  "defines": [
+    "APP_WITH_TREESITTER"
+  ]
+}

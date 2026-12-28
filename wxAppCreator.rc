@@ -1,0 +1,5 @@
+// Copyright (C) 2026 Fation Coga
+// SPDX-License-Identifier: LicenseRef-Proprietary
+
+appicon ICON "art\\app.ico"
+#include "wx/msw/wx.rc"

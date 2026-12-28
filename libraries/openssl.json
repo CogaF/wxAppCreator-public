@@ -1,0 +1,20 @@
+{
+  "id": "openssl",
+  "name": "OpenSSL",
+  "version": "3.4.0",
+  "license": "Apache-2.0",
+  "url": "https://www.openssl.org/",
+  "envVar": "VC_OPENSSL",
+  "folder": "OpenSSL",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "libssl.lib",
+    "libcrypto.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "vcpkg"
+  ]
+}

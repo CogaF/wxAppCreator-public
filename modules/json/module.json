@@ -1,0 +1,12 @@
+{
+  "name": "JSON Reader & Writer",
+  "category": "Data",
+  "description": "Zero-dependency non-throwing JSON DOM reader and writer (exact numeric strings).",
+  "default": true,
+  "defines": [
+    "APP_WITH_JSON"
+  ],
+  "files": [
+    "include/Json.h"
+  ]
+}

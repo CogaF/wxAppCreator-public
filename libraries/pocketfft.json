@@ -1,0 +1,16 @@
+{
+  "id": "pocketfft",
+  "name": "pocketfft",
+  "version": "latest",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/mreineck/pocketfft",
+  "envVar": "VC_POCKETFFT",
+  "folder": "pocketfft",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ]
+}

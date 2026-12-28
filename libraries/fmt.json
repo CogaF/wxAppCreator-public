@@ -1,0 +1,19 @@
+{
+  "id": "fmt",
+  "name": "fmt",
+  "version": "11.1+",
+  "license": "MIT",
+  "url": "https://github.com/fmtlib/fmt",
+  "envVar": "VC_FMT",
+  "folder": "fmt",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "fmt.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}

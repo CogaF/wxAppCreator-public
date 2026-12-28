@@ -1,0 +1,20 @@
+{
+  "id": "hdf5",
+  "name": "HDF5 + HighFive",
+  "version": "1.14+",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/HDFGroup/hdf5.git",
+  "envVar": "VC_HDF5",
+  "folder": "hdf5",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "x64Only": true
+}

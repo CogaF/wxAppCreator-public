@@ -1,0 +1,12 @@
+{
+  "name": "FreeGLUT",
+  "category": "Graphics & UI",
+  "description": "OpenGL Utility Toolkit: standalone OpenGL window and input loop (conflicts with GLFW).",
+  "default": false,
+  "libraries": [
+    "freeglut"
+  ],
+  "defines": [
+    "APP_WITH_FREEGLUT"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "PlotView (2D Time Plot)",
+  "category": "GUI",
+  "description": "Interactive multi-series 2D plot with dual Y-axis, zoom/pan, crosshair, and downsampling.",
+  "default": true,
+  "defines": [
+    "APP_WITH_PLOTVIEW"
+  ],
+  "files": [
+    "include/PlotView.h",
+    "src/PlotView.cpp"
+  ]
+}

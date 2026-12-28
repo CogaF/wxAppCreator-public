@@ -1,0 +1,12 @@
+{
+  "name": "Wasmtime C/C++ API",
+  "category": "Compilers & VM",
+  "description": "Fast, secure WebAssembly runtime & sandboxed plugin engine.",
+  "default": false,
+  "libraries": [
+    "wasmtime"
+  ],
+  "defines": [
+    "APP_WITH_WASMTIME"
+  ]
+}

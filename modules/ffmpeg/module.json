@@ -1,0 +1,12 @@
+{
+  "name": "FFmpeg (LGPL Shared)",
+  "category": "Multimedia",
+  "description": "Complete audio/video demux, mux, codec, scaling, and resampling SDK (LGPL shared release).",
+  "default": false,
+  "libraries": [
+    "ffmpeg"
+  ],
+  "defines": [
+    "APP_WITH_FFMPEG"
+  ]
+}

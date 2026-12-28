@@ -1,0 +1,12 @@
+{
+  "name": "Sparse Eigenvalues (Spectra)",
+  "category": "Math",
+  "description": "Large-scale sparse eigenvalue solver built cleanly on Eigen.",
+  "default": true,
+  "libraries": [
+    "spectra"
+  ],
+  "defines": [
+    "APP_WITH_SPECTRA"
+  ]
+}

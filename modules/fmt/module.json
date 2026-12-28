@@ -1,0 +1,12 @@
+{
+  "name": "Type-Safe Formatting (fmt)",
+  "category": "Core",
+  "description": "Modern fast C++20 formatting library (static + DLL).",
+  "default": false,
+  "libraries": [
+    "fmt"
+  ],
+  "defines": [
+    "APP_WITH_FMT"
+  ]
+}

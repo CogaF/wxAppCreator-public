@@ -1,0 +1,20 @@
+{
+  "id": "jolt",
+  "name": "Jolt Physics",
+  "version": "5.2+",
+  "license": "MIT",
+  "url": "https://github.com/jrouwe/JoltPhysics.git",
+  "envVar": "VC_JOLT",
+  "folder": "jolt",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "Jolt.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "x64Only": true
+}

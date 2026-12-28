@@ -1,0 +1,12 @@
+{
+  "name": "wxGraph (PlotCanvas, SeriesList, TrendChart)",
+  "category": "GUI",
+  "description": "Standalone wxGraph library (GraphViewPanel, PlotCanvas, SeriesListPanel, TrendChart).",
+  "default": false,
+  "libraries": [
+    "wxgraph"
+  ],
+  "defines": [
+    "APP_WITH_WXGRAPH"
+  ]
+}

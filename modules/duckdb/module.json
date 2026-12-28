@@ -1,0 +1,12 @@
+{
+  "name": "DuckDB",
+  "category": "Database",
+  "description": "In-process analytical OLAP SQL database engine (Parquet/CSV/JSON vectorized engine).",
+  "default": false,
+  "libraries": [
+    "duckdb"
+  ],
+  "defines": [
+    "APP_WITH_DUCKDB"
+  ]
+}

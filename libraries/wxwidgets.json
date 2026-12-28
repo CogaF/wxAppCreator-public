@@ -1,0 +1,17 @@
+{
+  "id": "wxwidgets",
+  "name": "wxWidgets",
+  "version": "3.3.3",
+  "license": "LGPL-2.0-or-later WITH WxWindows-exception-3.1",
+  "url": "https://www.wxwidgets.org/",
+  "envVar": "WXWIN",
+  "folder": "wxWidgets-3.3.3",
+  "includeDir": "include",
+  "libDir": "lib/vc_x64_lib",
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources",
+    "vcpkg"
+  ]
+}

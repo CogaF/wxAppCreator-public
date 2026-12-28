@@ -1,0 +1,12 @@
+{
+  "name": "OpenCV",
+  "category": "AI & Vision",
+  "description": "Open Source Computer Vision library (core, imgproc, imgcodecs, videoio, features2d, objdetect).",
+  "default": false,
+  "libraries": [
+    "opencv"
+  ],
+  "defines": [
+    "APP_WITH_OPENCV"
+  ]
+}

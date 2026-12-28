@@ -1,0 +1,24 @@
+{
+  "id": "paho_mqtt",
+  "name": "Eclipse Paho MQTT C++",
+  "version": "1.5+",
+  "license": "EPL-2.0",
+  "url": "https://github.com/eclipse-paho/paho.mqtt.cpp.git",
+  "envVar": "VC_PAHO_MQTT",
+  "folder": "paho_mqtt",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "systemLibs": [
+    "ws2_32.lib",
+    "crypt32.lib"
+  ],
+  "x64Only": true
+}

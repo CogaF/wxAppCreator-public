@@ -1,0 +1,22 @@
+{
+  "id": "imgui",
+  "name": "Dear ImGui",
+  "version": "1.91+",
+  "license": "MIT",
+  "url": "https://github.com/ocornut/imgui.git",
+  "envVar": "VC_IMGUI",
+  "folder": "imgui",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "imgui.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "systemLibs": [
+    "opengl32.lib"
+  ]
+}

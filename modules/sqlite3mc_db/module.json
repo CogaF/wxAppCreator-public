@@ -1,0 +1,19 @@
+{
+  "name": "SQLite3 Multiple Ciphers",
+  "category": "Database",
+  "group": "db-backend",
+  "description": "Encrypted SQLite3 wrapper supporting 10 ciphers (ChaCha20, AES, SQLCipher, etc.).",
+  "default": true,
+  "libraries": [
+    "sqlite3mc"
+  ],
+  "defines": [
+    "APP_WITH_SQLITE3MC"
+  ],
+  "files": [
+    "include/EncryptedDatabase.h",
+    "include/SqlFunctions.h",
+    "src/EncryptedDatabase.cpp",
+    "src/SqlFunctions.cpp"
+  ]
+}

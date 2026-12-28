@@ -1,0 +1,23 @@
+{
+  "id": "bit7z",
+  "name": "bit7z + 7-Zip (7za.dll)",
+  "version": "4.0+",
+  "license": "MPL-2.0 AND LGPL-2.1-or-later",
+  "url": "https://github.com/rikyoz/bit7z",
+  "envVar": "VC_BIT7Z",
+  "folder": "bit7z",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "defaultLink": "dynamic",
+  "libs": [
+    "bit7z.lib"
+  ],
+  "systemLibs": [
+    "oleaut32.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "vcpkg"
+  ]
+}

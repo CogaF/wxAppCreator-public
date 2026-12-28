@@ -1,0 +1,12 @@
+{
+  "name": "Jolt Physics",
+  "category": "Physics",
+  "description": "Multi-core friendly 3D rigid-body physics and collision detection engine.",
+  "default": false,
+  "libraries": [
+    "jolt"
+  ],
+  "defines": [
+    "APP_WITH_JOLT"
+  ]
+}

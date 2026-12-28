@@ -1,0 +1,17 @@
+{
+  "id": "taskflow",
+  "name": "Taskflow",
+  "version": "3.9+",
+  "license": "MIT",
+  "url": "https://github.com/taskflow/taskflow.git",
+  "envVar": "VC_TASKFLOW",
+  "folder": "taskflow",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ],
+  "buildType": "header-only"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "eigen",
+  "name": "Eigen",
+  "version": "3.4+",
+  "license": "MPL-2.0",
+  "url": "https://gitlab.com/libeigen/eigen",
+  "envVar": "VC_EIGEN",
+  "folder": "eigen",
+  "includeDir": "include",
+  "libDir": "",
+  "libs": [],
+  "modes": [
+    "envvar",
+    "sources"
+  ]
+}

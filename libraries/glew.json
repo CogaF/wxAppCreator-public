@@ -1,0 +1,26 @@
+{
+  "id": "glew",
+  "name": "GLEW (OpenGL Extension Wrangler)",
+  "version": "2.2+",
+  "license": "BSD-3-Clause / MIT",
+  "url": "https://github.com/Perlmint/glew-cmake.git",
+  "envVar": "VC_GLEW",
+  "folder": "glew",
+  "includeDir": "include",
+  "libDir": "$(Platform)/$(Configuration)/lib",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "defines": [
+    "GLEW_STATIC"
+  ],
+  "systemLibs": [
+    "opengl32.lib",
+    "glu32.lib"
+  ]
+}

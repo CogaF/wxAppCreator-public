@@ -1,0 +1,21 @@
+{
+  "name": "KeyStore & Envelope Vault",
+  "category": "Security",
+  "description": "Argon2id + XChaCha20-Poly1305 DEK envelope encryption with admin/recovery/user slots.",
+  "default": true,
+  "requires": [
+    "sqlite3mc_db"
+  ],
+  "libraries": [
+    "libsodium"
+  ],
+  "defines": [
+    "APP_WITH_VAULT"
+  ],
+  "files": [
+    "include/KeyStore.h",
+    "include/Vault.h",
+    "src/KeyStore.cpp",
+    "src/Vault.cpp"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "lua",
+  "name": "Lua",
+  "version": "5.4.7",
+  "license": "MIT",
+  "url": "https://www.lua.org/",
+  "envVar": "VC_LUA",
+  "folder": "lua-5.4",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "lua.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources",
+    "vcpkg"
+  ]
+}

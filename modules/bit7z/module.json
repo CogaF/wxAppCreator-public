@@ -1,0 +1,12 @@
+{
+  "name": "7z Archives & AES-256 (bit7z)",
+  "category": "Data",
+  "description": "Compress, extract, list, and AES-256 encrypt/decrypt .7z archives with optional encrypted headers using bit7z + 7za.dll.",
+  "default": true,
+  "libraries": [
+    "bit7z"
+  ],
+  "defines": [
+    "APP_WITH_BIT7Z"
+  ]
+}

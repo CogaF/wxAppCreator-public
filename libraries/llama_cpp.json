@@ -1,0 +1,20 @@
+{
+  "id": "llama_cpp",
+  "name": "llama.cpp",
+  "version": "b4500+",
+  "license": "MIT",
+  "url": "https://github.com/ggml-org/llama.cpp.git",
+  "envVar": "VC_LLAMA_CPP",
+  "folder": "llama_cpp",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "x64Only": true
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Disassembler (Capstone)",
+  "category": "Tools",
+  "description": "Multi-architecture disassembly engine (x86/x64, ARM, ARM64, RISC-V).",
+  "default": true,
+  "libraries": [
+    "capstone"
+  ],
+  "defines": [
+    "APP_WITH_CAPSTONE"
+  ]
+}

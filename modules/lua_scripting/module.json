@@ -1,0 +1,20 @@
+{
+  "name": "Lua 5.4 Scripting",
+  "category": "Automation",
+  "description": "Coroutine Lua 5.4 engine with instruction-limit guard.",
+  "default": false,
+  "libraries": [
+    "lua"
+  ],
+  "defines": [
+    "APP_WITH_LUA"
+  ],
+  "files": [
+    "include/ByteAnalysis.h",
+    "include/Dissector.h",
+    "include/LuaEngine.h",
+    "src/ByteAnalysis.cpp",
+    "src/Dissector.cpp",
+    "src/LuaEngine.cpp"
+  ]
+}

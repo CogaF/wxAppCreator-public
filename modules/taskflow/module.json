@@ -1,0 +1,12 @@
+{
+  "name": "Taskflow",
+  "category": "Concurrency",
+  "description": "Modern C++ parallel and heterogeneous task-graph programming library (header-only).",
+  "default": false,
+  "libraries": [
+    "taskflow"
+  ],
+  "defines": [
+    "APP_WITH_TASKFLOW"
+  ]
+}

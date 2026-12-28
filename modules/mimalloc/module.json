@@ -1,0 +1,12 @@
+{
+  "name": "mimalloc",
+  "category": "Performance",
+  "description": "Microsoft high-performance general-purpose memory allocator.",
+  "default": false,
+  "libraries": [
+    "mimalloc"
+  ],
+  "defines": [
+    "APP_WITH_MIMALLOC"
+  ]
+}

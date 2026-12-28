@@ -1,0 +1,12 @@
+{
+  "name": "ZeroMQ (libzmq + cppzmq)",
+  "category": "Networking",
+  "description": "Asynchronous high-throughput distributed messaging library with modern C++ bindings.",
+  "default": false,
+  "libraries": [
+    "zeromq"
+  ],
+  "defines": [
+    "APP_WITH_ZEROMQ"
+  ]
+}

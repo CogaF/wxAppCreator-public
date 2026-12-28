@@ -1,0 +1,16 @@
+{
+  "name": "PDF Export (PoDoFo)",
+  "category": "Data",
+  "description": "PoDoFo PDF engine for tables, invoices, Unicode fonts, and AES-256 encryption.",
+  "default": true,
+  "libraries": [
+    "podofo"
+  ],
+  "defines": [
+    "APP_WITH_PDF"
+  ],
+  "files": [
+    "include/PdfOut.h",
+    "src/PdfOut.cpp"
+  ]
+}

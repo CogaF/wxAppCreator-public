@@ -1,0 +1,12 @@
+{
+  "name": "NLopt",
+  "category": "Math",
+  "description": "Library for local and global nonlinear constrained optimization.",
+  "default": false,
+  "libraries": [
+    "nlopt"
+  ],
+  "defines": [
+    "APP_WITH_NLOPT"
+  ]
+}

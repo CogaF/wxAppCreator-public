@@ -1,0 +1,23 @@
+{
+  "id": "llvm",
+  "name": "LLVM Core",
+  "version": "19.1+",
+  "license": "Apache-2.0",
+  "url": "https://github.com/llvm/llvm-project.git",
+  "envVar": "VC_LLVM",
+  "folder": "llvm",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "*.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "systemLibs": [
+    "ntdll.lib"
+  ],
+  "x64Only": true
+}

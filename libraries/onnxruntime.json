@@ -1,0 +1,23 @@
+{
+  "id": "onnxruntime",
+  "name": "ONNX Runtime",
+  "version": "1.20+",
+  "license": "MIT",
+  "url": "https://github.com/microsoft/onnxruntime",
+  "envVar": "VC_ONNXRUNTIME",
+  "folder": "onnxruntime",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "onnxruntime.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ],
+  "dlls": [
+    "onnxruntime.dll"
+  ],
+  "x64Only": true
+}

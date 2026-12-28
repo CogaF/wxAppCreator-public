@@ -1,0 +1,12 @@
+{
+  "name": "JSON for Modern C++",
+  "category": "Data",
+  "description": "Expressive header-only MIT JSON parser, DOM, and serializer.",
+  "default": true,
+  "libraries": [
+    "nlohmann_json"
+  ],
+  "defines": [
+    "APP_WITH_NLOHMANN_JSON"
+  ]
+}

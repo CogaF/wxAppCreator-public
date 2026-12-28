@@ -1,0 +1,19 @@
+{
+  "id": "capstone",
+  "name": "Capstone",
+  "version": "5.0+",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/capstone-engine/capstone",
+  "envVar": "VC_CAPSTONE",
+  "folder": "capstone",
+  "includeDir": "include",
+  "libDir": "lib/$(Platform)/$(Configuration)",
+  "libs": [
+    "capstone.lib"
+  ],
+  "modes": [
+    "envvar",
+    "binaries",
+    "sources"
+  ]
+}
