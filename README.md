@@ -38,7 +38,7 @@ However, the **ready-to-use prebuilt C++ library pack** (`wxAppCreator-libs.7z`,
 
 - **Archive checksum (`wxAppCreator-libs.7z`):**
   `SHA256: 04783a8f23eb5725212479e1a77b2fc562dc790a52fe8ac5d8d4153208b5582b`
-- **Commercial inquiries & prebuilt SDK access:** Contact **Fation Coga** at ** ([mail](mailto:cogaf.git@gmail.com))** for the prebuilt library bundle, commercial licensing, or custom SDK/toolchain integration support.
+- **Commercial inquiries & prebuilt SDK access:** Contact **Fation Coga** via ([mail](mailto:cogaf.git@gmail.com)) for the prebuilt library bundle, commercial licensing, or custom SDK/toolchain integration support.
 
 ## Versioning
 `MAJOR.MINOR.PATCH[-PRERELEASE]+<commit_number>` where `<commit_number>` is `git rev-list --count HEAD - 1`.
