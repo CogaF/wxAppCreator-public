@@ -471,6 +471,9 @@ namespace ModuleShowcase::SystemsPerfUI {
 			ss << "[YARA] not enabled/installed\n";
 #endif
 #ifdef SHOWCASE_HAS_LLVM
+#if defined(_MSC_VER) && defined(_DEBUG)
+			ss << "[LLVM] skipped in MSVC Debug build (LLVM libs are Release /MD; run Release config to execute IRBuilder).\n";
+#else
 			{
 				llvm::LLVMContext ctx;
 				llvm::Module mod("wxAppCreatorDemo", ctx);
@@ -489,6 +492,7 @@ namespace ModuleShowcase::SystemsPerfUI {
 				mod.print(rso, nullptr);
 				ss << "[LLVM] generated IR (" << ir.size() << " chars):\n" << ir << "\n";
 			}
+#endif
 #else
 			ss << "[LLVM] not enabled/installed\n";
 #endif

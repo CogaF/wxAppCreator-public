@@ -2,6 +2,9 @@
 
 Version `MAJOR.MINOR.PATCH`, `cN` = commit number (`git rev-list --count HEAD` - 1).
 
+## 0.11.1 - unreleased
+- c150: Skip LLVM `IRBuilder` execution in MSVC Debug builds in `SystemsPerfShowcasePanel.h` to prevent Release-only LLVM ABI/CRT crash during app startup.
+
 ## 0.11.0 - unreleased
 - c149: Add Linux support in `DependencyDoctorPanel` (`gcc`/`clang` toolchains, `tools/check_compilers.sh`, `tools/build_lib_linux.sh`, `~/.config/wxAppCreator/env.sh` persistence, POSIX process streaming) and cross-platform `VC_*` library resolution in `Generator` (`CMakeLists.txt`, VS Code `.vscode/*.json`, Code::Blocks `.cbp`).
 - c148: Fix Tree-sitter API compatibility (`ts_parser_language`/`ts_parser_reset`) in `SystemsPerfShowcasePanel.h`.
