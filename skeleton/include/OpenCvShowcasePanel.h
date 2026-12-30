@@ -933,16 +933,25 @@ namespace ModuleShowcase::OpenCvUI {
 			if (lang.empty()) lang = "eng";
 
 			tesseract::TessBaseAPI api;
-			const char* dataPath = tessDir.empty() ? nullptr : tessDir.utf8_str().data();
-			if (api.Init(dataPath, lang.utf8_str().data()) != 0) {
+			const wxScopedCharBuffer tessDirUtf8 = tessDir.utf8_str();
+			const wxScopedCharBuffer langUtf8 = lang.utf8_str();
+			const char* dataPath = tessDir.empty() ? nullptr : tessDirUtf8.data();
+			if (api.Init(dataPath, langUtf8.data()) != 0) {
 				canvas_->setPreview(proc, {}, boxesChk_->GetValue());
 				outputText_->SetValue("");
 				statusLbl_->SetLabel("Tesseract Init failed. Check tessdata folder & '" + lang + ".traineddata'.");
 				return;
 			}
 
+			if (!proc.GetData() || proc.GetWidth() <= 0 || proc.GetHeight() <= 0) {
+				api.End();
+				statusLbl_->SetLabel("Invalid image buffer for OCR.");
+				return;
+			}
+
 			api.SetPageSegMode(selectedPsm());
 			api.SetImage(proc.GetData(), proc.GetWidth(), proc.GetHeight(), 3, proc.GetWidth() * 3);
+			api.SetSourceResolution(96);
 			if (api.Recognize(nullptr) != 0) {
 				api.End();
 				statusLbl_->SetLabel("Tesseract Recognize failed.");

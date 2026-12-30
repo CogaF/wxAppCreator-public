@@ -3204,6 +3204,33 @@ namespace ModuleShowcase::MathUI {
 			lbl3({ minB_.x, maxB_.y + tickDY * 2.0, minB_.z }, ly_);
 			lbl3({ minB_.x, minB_.y, maxB_.z + (maxB_.z - minB_.z) * 0.06 }, lz_);
 
+			// Bake crisp wxWidgets axis labels onto the base canvas before drawing 3D geometry
+			// so opaque 3D surfaces occlude coordinates behind them (matching native wxWidgets).
+			if (!axisLabels.empty()) {
+				cv::Mat rgbBase;
+				cv::cvtColor(img, rgbBase, cv::COLOR_BGR2RGB);
+				if (!rgbBase.isContinuous()) rgbBase = rgbBase.clone();
+				wxImage baseImg(rgbBase.cols, rgbBase.rows, rgbBase.data, true);
+				wxBitmap baseBmp(baseImg);
+				{
+					wxMemoryDC memDc(baseBmp);
+					wxFont af = GetFont();
+					af.SetPointSize((std::max)(7, af.GetPointSize() - 2));
+					memDc.SetFont(af);
+					memDc.SetTextForeground(ink);
+					for (const auto& al : axisLabels) {
+						memDc.DrawText(al.text, al.x, al.y);
+					}
+					memDc.SelectObject(wxNullBitmap);
+				}
+				wxImage bakedImg = baseBmp.ConvertToImage();
+				if (bakedImg.IsOk() && bakedImg.GetData() &&
+					bakedImg.GetWidth() == sz.x && bakedImg.GetHeight() == sz.y) {
+					cv::Mat bakedRgb(sz.y, sz.x, CV_8UC3, bakedImg.GetData());
+					cv::cvtColor(bakedRgb, img, cv::COLOR_RGB2BGR);
+				}
+			}
+
 			struct CvPrim {
 				enum Type { Quad = 0, Seg, Arrow, Pin } type = Quad;
 				double depth = 0.0;
@@ -3375,16 +3402,6 @@ namespace ModuleShowcase::MathUI {
 			wxImage wxImg(rgb.cols, rgb.rows, rgb.data, true);
 			wxBitmap bmp(wxImg);
 			dc.DrawBitmap(bmp, 0, 0, false);
-
-			if (!axisLabels.empty()) {
-				wxFont af = GetFont();
-				af.SetPointSize((std::max)(7, af.GetPointSize() - 2));
-				dc.SetFont(af);
-				dc.SetTextForeground(ink);
-				for (const auto& al : axisLabels) {
-					dc.DrawText(al.text, al.x, al.y);
-				}
-			}
 
 			// Pin labels drawn crisp over geometry with contrasting background boxes
 			if (!pinHuds.empty()) {

@@ -212,7 +212,10 @@ namespace ModuleShowcase::NetIpcUI {
 			{
 				ix::WebSocket ws;
 				ws.setUrl("ws://127.0.0.1:0/ws");
-				ss << "[IXWebSocket] NetSystem initialized, client URL configured: " << ws.getUrl() << "\n";
+				ws.setPingInterval(30);
+				ss << "[IXWebSocket] NetSystem initialized, url=" << ws.getUrl()
+				   << " reconnect=" << (ws.isAutomaticReconnectionEnabled() ? "on" : "off")
+				   << " ping=" << ws.getPingInterval() << "s\n";
 			}
 			ix::uninitNetSystem();
 #else
@@ -220,10 +223,10 @@ namespace ModuleShowcase::NetIpcUI {
 #endif
 #ifdef SHOWCASE_HAS_MQTT
 			{
-				auto msg = mqtt::make_message("sensors/temp", "23.5 C");
-				msg->set_qos(1);
-				ss << "[Paho MQTT C++] constructed QoS-" << msg->get_qos()
-				   << " message on topic '" << msg->get_topic() << "' (" << msg->to_string() << ")\n";
+				auto msg = mqtt::make_message("sensors/temp", "23.5 C", 1, true);
+				ss << "[Paho MQTT C++] QoS-" << msg->get_qos()
+				   << " retained=" << (msg->is_retained() ? "true" : "false")
+				   << " topic='" << msg->get_topic() << "' (" << msg->get_payload_str() << ")\n";
 			}
 #else
 			ss << "[Paho MQTT C++] not enabled/installed\n";

@@ -280,10 +280,17 @@ namespace ModuleShowcase::SystemsPerfUI {
 #endif
 #ifdef SHOWCASE_HAS_MIMALLOC
 			{
-				void* p = mi_malloc(4096);
-				std::memset(p, 0x5A, 4096);
-				mi_free(p);
-				ss << "[mimalloc v" << mi_version() << "] 4KB heap alloc/free OK\n";
+				size_t totalUsable = 0;
+				void* ptrs[16] = {};
+				for (int i = 0; i < 16; ++i) {
+					ptrs[i] = mi_malloc(4096);
+					if (ptrs[i]) {
+						std::memset(ptrs[i], 0x5A, 4096);
+						totalUsable += mi_usable_size(ptrs[i]);
+					}
+				}
+				for (void* ptr : ptrs) mi_free(ptr);
+				ss << "[mimalloc v" << mi_version() << "] 16x4KB alloc/free OK (usable=" << totalUsable << " B)\n";
 			}
 #else
 			ss << "[mimalloc] not enabled/installed\n";
@@ -426,8 +433,12 @@ namespace ModuleShowcase::SystemsPerfUI {
 			{
 				TSParser* parser = ts_parser_new();
 				if (parser) {
+					ts_parser_set_timeout_micros(parser, 50000);
+					const uint64_t tmo = ts_parser_timeout_micros(parser);
+					ts_parser_reset(parser);
 					ss << "[Tree-sitter] parser created OK (ABI v" << TREE_SITTER_LANGUAGE_VERSION
-					   << ", min_compat=" << TREE_SITTER_MIN_COMPATIBLE_LANGUAGE_VERSION << ")\n";
+					   << ", min_compat=" << TREE_SITTER_MIN_COMPATIBLE_LANGUAGE_VERSION
+					   << ", timeout_us=" << tmo << ")\n";
 					ts_parser_delete(parser);
 				}
 			}

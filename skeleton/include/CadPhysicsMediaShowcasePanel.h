@@ -1614,20 +1614,26 @@ namespace ModuleShowcase::CadPhysicsMediaUI {
 			ss << "[wxGLCanvas] enabled (OpenGL viewport ready)\n";
 #endif
 #ifdef SHOWCASE_HAS_GLEW
-			ss << "[GLEW] headers enabled\n";
+			{
+				const GLubyte* gv = glewGetString(GLEW_VERSION);
+				ss << "[GLEW] v" << (gv ? reinterpret_cast<const char*>(gv) : "unknown") << " linked\n";
+			}
 #endif
 #ifdef SHOWCASE_HAS_FREEGLUT
-			ss << "[FreeGLUT] headers enabled (autonomous mirror supported)\n";
+			ss << "[FreeGLUT] GLUT_API=" << GLUT_API_VERSION << " (autonomous mirror supported)\n";
 #endif
 #ifdef SHOWCASE_HAS_GLFW
-			ss << "[GLFW] headers enabled (autonomous mirror supported)\n";
+			ss << "[GLFW] " << (glfwGetVersionString() ? glfwGetVersionString() : "unknown")
+			   << " (autonomous mirror supported)\n";
 #endif
 #ifdef SHOWCASE_HAS_SDL3
 			{
 				const int v = SDL_GetVersion();
 				ss << "[SDL3] version=" << SDL_VERSIONNUM_MAJOR(v) << "." << SDL_VERSIONNUM_MINOR(v) << "."
 				   << SDL_VERSIONNUM_MICRO(v) << " videoDrivers=" << SDL_GetNumVideoDrivers()
-				   << " audioDrivers=" << SDL_GetNumAudioDrivers() << "\n";
+				   << " audioDrivers=" << SDL_GetNumAudioDrivers()
+				   << " cpus=" << SDL_GetNumLogicalCPUCores()
+				   << " ramMB=" << SDL_GetSystemRAM() << "\n";
 			}
 #else
 			ss << "[SDL3] not enabled/installed\n";
@@ -1826,8 +1832,15 @@ namespace ModuleShowcase::CadPhysicsMediaUI {
 #ifdef SHOWCASE_HAS_FFMPEG
 			{
 				const unsigned avcVer = avcodec_version();
+				void* opaque = nullptr;
+				int nDecoders = 0, nEncoders = 0;
+				while (const AVCodec* c = av_codec_iterate(&opaque)) {
+					if (av_codec_is_decoder(c)) ++nDecoders;
+					if (av_codec_is_encoder(c)) ++nEncoders;
+				}
 				ss << "[FFmpeg " << av_version_info() << "] libavcodec="
-				   << ((avcVer >> 16) & 0xff) << "." << ((avcVer >> 8) & 0xff) << "." << (avcVer & 0xff) << "\n";
+				   << ((avcVer >> 16) & 0xff) << "." << ((avcVer >> 8) & 0xff) << "." << (avcVer & 0xff)
+				   << " decoders=" << nDecoders << " encoders=" << nEncoders << "\n";
 			}
 #else
 			ss << "[FFmpeg] not enabled/installed\n";

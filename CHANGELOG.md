@@ -2,6 +2,9 @@
 
 Version `MAJOR.MINOR.PATCH`, `cN` = commit number (`git rev-list --count HEAD` - 1).
 
+## 0.10.5 - unreleased
+- c147: Fix Tesseract OCR dangling-pointer crash in `OpenCvShowcasePanel.h`, fix OpenCV 3D graph coordinate occlusion in `MathShowcasePanel.h`, and upgrade stub showcase demos (GLEW, FreeGLUT, GLFW, SDL3, FFmpeg, IXWebSocket, Paho MQTT, mimalloc, Tree-sitter).
+
 ## 0.10.4 - unreleased
 - c146: Strip hardcoded personal `K:\Data\CppLibs` paths from build/bundle/installer scripts (use `DEPS_ROOT` / `LIBS_ROOT` / generic `C:\CppLibs`), update `README.md` with current features, configuration, commercial prebuilt-libraries notice, and `wxAppCreator-libs.7z` SHA-256 checksum.
 
