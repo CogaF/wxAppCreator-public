@@ -2772,7 +2772,7 @@ inline void PopulateTabs(wxNotebook* book) {
 			return xml;
 		}
 
-		std::string buildCMakeLists(const ProjectConfig& cfg, const Resolution& res,
+		std::string buildCMakeLists(const ProjectConfig& cfg, const Resolution& res, const Catalog& catalog,
 			const std::vector<std::string>& sources, const std::string& relUpPosix) {
 			std::ostringstream ss;
 			ss << "cmake_minimum_required(VERSION 3.20)\n"
@@ -2780,9 +2780,46 @@ inline void PopulateTabs(wxNotebook* book) {
 			   << "set(CMAKE_CXX_STANDARD 20)\n"
 			   << "set(CMAKE_CXX_STANDARD_REQUIRED ON)\n"
 			   << "set(CMAKE_CXX_EXTENSIONS OFF)\n\n"
-			   << "find_package(wxWidgets REQUIRED COMPONENTS core base)\n"
-			   << "include(${wxWidgets_USE_FILE})\n\n"
-			   << "set(APP_SOURCES\n";
+			   << "if(NOT WIN32 AND EXISTS \"$ENV{HOME}/.config/wxAppCreator/env.sh\")\n"
+			   << "  file(STRINGS \"$ENV{HOME}/.config/wxAppCreator/env.sh\" _wxac_env_lines)\n"
+			   << "  foreach(_line IN LISTS _wxac_env_lines)\n"
+			   << "    if(_line MATCHES \"^export ([A-Za-z0-9_]+)=\\\"?([^\\\"]*)\\\"?$\")\n"
+			   << "      if(NOT DEFINED ENV{${CMAKE_MATCH_1}})\n"
+			   << "        set(ENV{${CMAKE_MATCH_1}} \"${CMAKE_MATCH_2}\")\n"
+			   << "      endif()\n"
+			   << "    endif()\n"
+			   << "  endforeach()\n"
+			   << "endif()\n\n"
+			   << "find_package(wxWidgets REQUIRED COMPONENTS core base adv)\n"
+			   << "include(${wxWidgets_USE_FILE})\n"
+			   << "find_package(Threads REQUIRED)\n\n"
+			   << "set(APP_EXTRA_INCLUDES)\n"
+			   << "set(APP_EXTRA_LIBS)\n"
+			   << "function(wxac_add_env_lib env_name)\n"
+			   << "  if(DEFINED ENV{${env_name}} AND EXISTS \"$ENV{${env_name}}\")\n"
+			   << "    set(_root \"$ENV{${env_name}}\")\n"
+			   << "    if(EXISTS \"${_root}/include\")\n"
+			   << "      list(APPEND APP_EXTRA_INCLUDES \"${_root}/include\")\n"
+			   << "    else()\n"
+			   << "      list(APPEND APP_EXTRA_INCLUDES \"${_root}\")\n"
+			   << "    endif()\n"
+			   << "    if(WIN32)\n"
+			   << "      file(GLOB _libs \"${_root}/lib/x64/Release/*.lib\" \"${_root}/lib/*.lib\")\n"
+			   << "    else()\n"
+			   << "      file(GLOB _libs \"${_root}/lib/*.a\" \"${_root}/lib/*.so\" \"${_root}/lib64/*.a\" \"${_root}/lib64/*.so\")\n"
+			   << "    endif()\n"
+			   << "    list(APPEND APP_EXTRA_LIBS ${_libs})\n"
+			   << "    set(APP_EXTRA_INCLUDES \"${APP_EXTRA_INCLUDES}\" PARENT_SCOPE)\n"
+			   << "    set(APP_EXTRA_LIBS \"${APP_EXTRA_LIBS}\" PARENT_SCOPE)\n"
+			   << "  endif()\n"
+			   << "endfunction()\n\n";
+			for (const auto& libId : res.libraries) {
+				const Library* lib = catalog.library(libId);
+				if (lib && !lib->envVar.empty()) {
+					ss << "wxac_add_env_lib(" << lib->envVar << ")\n";
+				}
+			}
+			ss << "\nset(APP_SOURCES\n";
 			for (const auto& s : sources) ss << "  " << relUpPosix << s << "\n";
 			ss << ")\n\n"
 			   << "if(WIN32)\n"
@@ -2792,8 +2829,8 @@ inline void PopulateTabs(wxNotebook* book) {
 			   << "  add_executable(" << cfg.identifier << " ${APP_SOURCES})\n"
 			   << "  target_compile_options(" << cfg.identifier << " PRIVATE -Wall -Wextra)\n"
 			   << "endif()\n\n"
-			   << "target_include_directories(" << cfg.identifier << " PRIVATE " << relUpPosix << "include)\n"
-			   << "target_link_libraries(" << cfg.identifier << " PRIVATE ${wxWidgets_LIBRARIES})\n";
+			   << "target_include_directories(" << cfg.identifier << " PRIVATE " << relUpPosix << "include ${APP_EXTRA_INCLUDES})\n"
+			   << "target_link_libraries(" << cfg.identifier << " PRIVATE ${wxWidgets_LIBRARIES} ${APP_EXTRA_LIBS} Threads::Threads ${CMAKE_DL_LIBS})\n";
 			if (!res.defines.empty()) {
 				ss << "target_compile_definitions(" << cfg.identifier << " PRIVATE";
 				for (const auto& d : res.defines) ss << " " << d;
@@ -2813,8 +2850,8 @@ inline void PopulateTabs(wxNotebook* book) {
 				   << "else()\n"
 				   << "  add_executable(libsDemo ${LIBSDEMO_SOURCES})\n"
 				   << "endif()\n"
-				   << "target_include_directories(libsDemo PRIVATE " << relUpPosix << "include " << relUpPosix << "src_demo)\n"
-				   << "target_link_libraries(libsDemo PRIVATE ${wxWidgets_LIBRARIES})\n";
+				   << "target_include_directories(libsDemo PRIVATE " << relUpPosix << "include " << relUpPosix << "src_demo ${APP_EXTRA_INCLUDES})\n"
+				   << "target_link_libraries(libsDemo PRIVATE ${wxWidgets_LIBRARIES} ${APP_EXTRA_LIBS} Threads::Threads ${CMAKE_DL_LIBS})\n";
 				if (!res.defines.empty()) {
 					ss << "target_compile_definitions(libsDemo PRIVATE";
 					for (const auto& d : res.defines) ss << " " << d;
@@ -2860,7 +2897,7 @@ inline void PopulateTabs(wxNotebook* book) {
 			return w.text() + "\n";
 		}
 
-		std::string buildCodeBlocksCbp(const ProjectConfig& cfg, const Resolution& res,
+		std::string buildCodeBlocksCbp(const ProjectConfig& cfg, const Resolution& res, const Catalog& catalog,
 			const std::vector<std::string>& sources, bool isWindows, const std::string& relUpPosix) {
 			std::ostringstream ss;
 			ss << "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?>\n"
@@ -2877,9 +2914,21 @@ inline void PopulateTabs(wxNotebook* book) {
 			   << "      </Target>\n    </Build>\n    <Compiler>\n"
 			   << "      <Add option=\"-std=c++20\" />\n      <Add option=\"-Wall\" />\n"
 			   << "      <Add directory=\"" << relUpPosix << "include\" />\n";
+			for (const auto& libId : res.libraries) {
+				const Library* lib = catalog.library(libId);
+				if (lib && !lib->envVar.empty()) {
+					ss << "      <Add directory=\"$(" << lib->envVar << ")/include\" />\n";
+				}
+			}
 			for (const auto& d : res.defines) ss << "      <Add option=\"-D" << d << "\" />\n";
 			if (!isWindows) ss << "      <Add option=\"`wx-config --cxxflags`\" />\n";
 			ss << "    </Compiler>\n    <Linker>\n";
+			for (const auto& libId : res.libraries) {
+				const Library* lib = catalog.library(libId);
+				if (lib && !lib->envVar.empty()) {
+					ss << "      <Add directory=\"$(" << lib->envVar << ")/lib\" />\n";
+				}
+			}
 			if (!isWindows) ss << "      <Add option=\"`wx-config --libs`\" />\n";
 			ss << "    </Linker>\n";
 			for (const auto& s : sources) ss << "    <Unit filename=\"" << relUpPosix << s << "\" />\n";
@@ -3234,26 +3283,56 @@ inline void PopulateTabs(wxNotebook* book) {
 			emit("src/sources.txt", srcTxt.str());
 		}
 		if (hasCMake) {
-			emit("CMakeLists.txt", buildCMakeLists(cfg, rep.resolution, cppSources, ""));
+			emit("CMakeLists.txt", buildCMakeLists(cfg, rep.resolution, catalog, cppSources, ""));
 			emit("CMakePresets.json", buildCMakePresets(cfg, hasWin, hasLin, hasMac));
 			if (multiIde) {
-				if (hasWin) emit("projects/win/cmake/CMakeLists.txt", buildCMakeLists(cfg, rep.resolution, cppSources, "../../../"));
-				if (hasLin) emit("projects/lin/cmake/CMakeLists.txt", buildCMakeLists(cfg, rep.resolution, cppSources, "../../../"));
-				if (hasMac) emit("projects/mac/cmake/CMakeLists.txt", buildCMakeLists(cfg, rep.resolution, cppSources, "../../../"));
+				if (hasWin) emit("projects/win/cmake/CMakeLists.txt", buildCMakeLists(cfg, rep.resolution, catalog, cppSources, "../../../"));
+				if (hasLin) emit("projects/lin/cmake/CMakeLists.txt", buildCMakeLists(cfg, rep.resolution, catalog, cppSources, "../../../"));
+				if (hasMac) emit("projects/mac/cmake/CMakeLists.txt", buildCMakeLists(cfg, rep.resolution, catalog, cppSources, "../../../"));
 			}
 		}
 		if (hasVSCode) {
 			const std::string tasksJson =
 				"{\n  \"version\": \"2.0.0\",\n  \"tasks\": [\n    {\n      \"label\": \"CMake Build\",\n"
-				"      \"type\": \"shell\",\n      \"command\": \"cmake -S . -B build && cmake --build build\",\n"
+				"      \"type\": \"shell\",\n      \"command\": \"cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && cmake --build build --parallel\",\n"
+				"      \"linux\": {\n"
+				"        \"command\": \"[ -f \\\"$HOME/.config/wxAppCreator/env.sh\\\" ] && . \\\"$HOME/.config/wxAppCreator/env.sh\\\"; cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && cmake --build build -j\"\n"
+				"      },\n"
 				"      \"group\": { \"kind\": \"build\", \"isDefault\": true }\n    }\n  ]\n}\n";
-			const std::string cppPropsJson =
-				"{\n  \"version\": 4,\n  \"configurations\": [\n    {\n      \"name\": \"Default\",\n"
-				"      \"includePath\": [\"${workspaceFolder}/include/**\"],\n      \"cppStandard\": \"c++20\"\n    }\n  ]\n}\n";
-			const std::string launchJson =
-				"{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"Run " + cfg.identifier + "\",\n"
-				"      \"type\": \"cppdbg\",\n      \"request\": \"launch\",\n"
-				"      \"program\": \"${workspaceFolder}/build/" + cfg.identifier + "\"\n    }\n  ]\n}\n";
+			std::ostringstream cppProps;
+			cppProps << "{\n  \"version\": 4,\n  \"configurations\": [\n    {\n      \"name\": \"Default\",\n"
+			         << "      \"includePath\": [\n        \"${workspaceFolder}/include/**\"";
+			for (const auto& libId : rep.resolution.libraries) {
+				const Library* lib = catalog.library(libId);
+				if (lib && !lib->envVar.empty()) {
+					cppProps << ",\n        \"${env:" << lib->envVar << "}/include/**\"";
+				}
+			}
+			cppProps << "\n      ],\n      \"defines\": [";
+			bool firstDef = true;
+			for (const auto& d : rep.resolution.defines) {
+				if (!firstDef) cppProps << ", ";
+				cppProps << "\"" << d << "\"";
+				firstDef = false;
+			}
+			cppProps << "],\n      \"compileCommands\": \"${workspaceFolder}/build/compile_commands.json\",\n"
+			         << "      \"cppStandard\": \"c++20\"\n    }\n  ]\n}\n";
+			const std::string cppPropsJson = cppProps.str();
+			std::ostringstream launchSs;
+			launchSs << "{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"Run " << cfg.identifier << "\",\n"
+			         << "      \"type\": \"cppdbg\",\n      \"request\": \"launch\",\n"
+			         << "      \"program\": \"${workspaceFolder}/build/" << cfg.identifier << "\",\n"
+			         << "      \"cwd\": \"${workspaceFolder}\",\n"
+			         << "      \"preLaunchTask\": \"CMake Build\"\n    }";
+			if (cfg.includeDemoProject) {
+				launchSs << ",\n    {\n      \"name\": \"Run libsDemo\",\n"
+				         << "      \"type\": \"cppdbg\",\n      \"request\": \"launch\",\n"
+				         << "      \"program\": \"${workspaceFolder}/build/libsDemo\",\n"
+				         << "      \"cwd\": \"${workspaceFolder}\",\n"
+				         << "      \"preLaunchTask\": \"CMake Build\"\n    }";
+			}
+			launchSs << "\n  ]\n}\n";
+			const std::string launchJson = launchSs.str();
 			emit(".vscode/tasks.json", tasksJson);
 			emit(".vscode/c_cpp_properties.json", cppPropsJson);
 			emit(".vscode/launch.json", launchJson);
@@ -3271,14 +3350,14 @@ inline void PopulateTabs(wxNotebook* book) {
 		}
 		if (hasCB) {
 			if (multiIde) {
-				if (hasWin) emit("projects/win/codeblocks/" + cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, cppSources, true, "../../../"));
-				if (hasLin) emit("projects/lin/codeblocks/" + cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, cppSources, false, "../../../"));
-				if (hasMac) emit("projects/mac/codeblocks/" + cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, cppSources, false, "../../../"));
+				if (hasWin) emit("projects/win/codeblocks/" + cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, catalog, cppSources, true, "../../../"));
+				if (hasLin) emit("projects/lin/codeblocks/" + cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, catalog, cppSources, false, "../../../"));
+				if (hasMac) emit("projects/mac/codeblocks/" + cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, catalog, cppSources, false, "../../../"));
 			}
 			else {
-				if (hasWin) emit(cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, cppSources, true, ""));
-				if (hasLin) emit(cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, cppSources, false, ""));
-				if (hasMac) emit(cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, cppSources, false, ""));
+				if (hasWin) emit(cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, catalog, cppSources, true, ""));
+				if (hasLin) emit(cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, catalog, cppSources, false, ""));
+				if (hasMac) emit(cfg.identifier + ".cbp", buildCodeBlocksCbp(cfg, rep.resolution, catalog, cppSources, false, ""));
 			}
 		}
 

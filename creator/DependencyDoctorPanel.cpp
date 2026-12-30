@@ -44,6 +44,11 @@
 #pragma comment(lib, "oleaut32.lib")
 #pragma comment(lib, "pdh.lib")
 #endif
+#else
+#include <cstdio>
+#include <cstring>
+#include <sys/wait.h>
+#include <unistd.h>
 #endif
 
 namespace fs = std::filesystem;
@@ -180,14 +185,19 @@ namespace {
 		const char* tip;
 	};
 
-	// Same ids as tools\check_compilers.bat / tools\toolchain.bat.
+	// Same ids as tools\check_compilers.bat / tools\toolchain.bat (or tools/check_compilers.sh on Linux).
 	const ToolchainInfo kToolchains[] = {
+#ifdef _WIN32
 		{ "msvc", "MSVC", "Visual Studio / Build Tools (default): x64 + x86, *.lib" },
 		{ "ucrt64", "UCRT64", "MSYS2 UCRT64: GCC + libstdc++, x64, *.a" },
 		{ "mingw32", "MINGW32", "MSYS2 MINGW32: GCC + libstdc++, x86 (legacy msvcrt), *.a" },
 		{ "clang64", "CLANG64", "MSYS2 CLANG64: Clang + libc++, x64, *.a" },
 		{ "clangarm64", "CLANGARM64", "MSYS2 CLANGARM64: Clang + libc++, ARM64 (Windows on ARM PCs only), *.a" },
 		{ "llvm-mingw", "llvm-mingw", "llvm-mingw: Clang + libc++, x64 / x86 / ARM64, *.a" },
+#else
+		{ "gcc", "GCC", "System GCC (g++ + libstdc++, default): *.a / *.so" },
+		{ "clang", "Clang", "LLVM Clang (clang++): *.a / *.so" },
+#endif
 	};
 
 	const char* const kToolchainMissingTip = "not installed \xE2\x80\x94 see Check compilers";
@@ -199,10 +209,69 @@ namespace {
 		return false;
 	}
 
+	bool isDefaultToolchain(const std::string& id) {
+#ifdef _WIN32
+		return id == "msvc";
+#else
+		return id == "gcc";
+#endif
+	}
+
 	std::string envValue(const char* name) {
 		const char* v = std::getenv(name);
 		return v ? std::string(v) : std::string();
 	}
+
+#ifndef _WIN32
+	fs::path linuxEnvFilePath(bool machineScope) {
+		if (machineScope) return "/etc/profile.d/wxappcreator.sh";
+		const std::string xdg = envValue("XDG_CONFIG_HOME");
+		if (!xdg.empty()) return fs::path(xdg) / "wxAppCreator" / "env.sh";
+		const std::string home = envValue("HOME");
+		if (!home.empty()) return fs::path(home) / ".config" / "wxAppCreator" / "env.sh";
+		return "/tmp/wxAppCreator_env.sh";
+	}
+
+	std::string readLinuxEnvVarFromFile(const fs::path& file, const std::string& name) {
+		std::ifstream f(file);
+		if (!f) return {};
+		const std::string prefix = "export " + name + "=";
+		std::string line, val;
+		while (std::getline(f, line)) {
+			const std::string t = trimAscii(line);
+			if (t.rfind(prefix, 0) == 0) {
+				val = trimAscii(t.substr(prefix.size()));
+				if (val.size() >= 2 && ((val.front() == '"' && val.back() == '"') || (val.front() == '\'' && val.back() == '\''))) {
+					val = val.substr(1, val.size() - 2);
+				}
+			}
+		}
+		return val;
+	}
+
+	void ensureShellProfileSourcesEnv(const fs::path& envFile) {
+		const std::string home = envValue("HOME");
+		if (home.empty()) return;
+		const std::string marker = "# wxAppCreator environment";
+		const std::string sourceLine = "[ -f \"" + envFile.string() + "\" ] && . \"" + envFile.string() + "\"";
+		for (const char* rcName : { ".bashrc", ".profile" }) {
+			const fs::path rc = fs::path(home) / rcName;
+			std::ifstream in(rc);
+			std::string content;
+			if (in) {
+				std::ostringstream ss;
+				ss << in.rdbuf();
+				content = ss.str();
+			}
+			if (content.find(envFile.string()) != std::string::npos) continue;
+			std::ofstream out(rc, std::ios::app);
+			if (out) {
+				if (!content.empty() && content.back() != '\n') out << "\n";
+				out << "\n" << marker << "\n" << sourceLine << "\n";
+			}
+		}
+	}
+#endif
 
 	// Minimal INI reader: section -> key -> value (keys and sections lower-case).
 	std::map<std::string, std::map<std::string, std::string>> readIniFile(const fs::path& file) {
@@ -716,7 +785,11 @@ DependencyDoctorPanel::LibRowState DependencyDoctorPanel::inspectLibrary(const E
 	}
 
 	const std::string preRoot = effectivePrebuildsRoot();
-	const bool msvc = (toolchain_ == "msvc");
+#ifdef _WIN32
+	const bool isDefaultTc = (toolchain_ == "msvc");
+#else
+	const bool isDefaultTc = (toolchain_ == "gcc");
+#endif
 	// Built libraries of other toolchains live in <root>_<toolchain>; sources live in PreBuilds Root.
 	const std::string outRoot = effectiveLibsRoot();
 	std::error_code ec;
@@ -746,9 +819,9 @@ DependencyDoctorPanel::LibRowState DependencyDoctorPanel::inspectLibrary(const E
 	}
 
 	std::string activeDir;
-	// The VC_* env vars point at MSVC builds: only used for the MSVC toolchain.
-	if (msvc && !st.globalVal.empty() && fs::is_directory(st.globalVal, ec)) activeDir = st.globalVal;
-	else if (msvc && !st.userVal.empty() && fs::is_directory(st.userVal, ec)) activeDir = st.userVal;
+	// The VC_* env vars point at default-toolchain builds (msvc on Windows, gcc on Linux).
+	if (isDefaultTc && !st.globalVal.empty() && fs::is_directory(st.globalVal, ec)) activeDir = st.globalVal;
+	else if (isDefaultTc && !st.userVal.empty() && fs::is_directory(st.userVal, ec)) activeDir = st.userVal;
 	else activeDir = diskDir;
 
 	st.resolvedDir = !diskDir.empty() ? diskDir : activeDir;
@@ -758,17 +831,23 @@ DependencyDoctorPanel::LibRowState DependencyDoctorPanel::inspectLibrary(const E
 		const bool hasInc = fs::is_directory(incPath, ec) || fs::is_directory(fs::path(activeDir) / "include", ec)
 			|| hasAnyFileWithExt(activeDir, ".h") || hasAnyFileWithExt(activeDir, ".hpp");
 		const bool isHeaderOnly = (lib.buildType == "header-only") || (lib.libs.empty() && lib.dlls.empty());
-		const bool hasLibs = isHeaderOnly || hasAnyFileWithExt(activeDir, msvc ? ".lib" : ".a");
+#ifdef _WIN32
+		const bool hasLibs = isHeaderOnly || hasAnyFileWithExt(activeDir, isDefaultTc ? ".lib" : ".a");
+#else
+		const bool hasLibs = isHeaderOnly || hasAnyFileWithExt(activeDir, ".a") || hasAnyFileWithExt(activeDir, ".so");
+#endif
 		st.built = hasInc && hasLibs;
 		if (!st.downloaded && hasInc) st.downloaded = true;
-		if (msvc && st.built) {
+#ifdef _WIN32
+		if (isDefaultTc && st.built) {
 			archNote = isHeaderOnly ? "Header-only x64+x86" : probeMsvcArchSummary(activeDir, lib.x64Only);
 		}
+#endif
 	}
 
 	if (st.localVer.empty()) st.localVer = lib.version.empty() ? "-" : lib.version;
 
-	if (!msvc) {
+	if (!isDefaultTc) {
 		if (st.built) st.status = "Built (" + toolchain_ + ")";
 		else if (st.downloaded) st.status = "Downloaded (Not built for " + toolchain_ + ")";
 		else st.status = "Not installed";
@@ -798,7 +877,7 @@ void DependencyDoctorPanel::scanAll() {
 	}
 	populateTable();
 	appendLogLine("[OK] Scanned " + std::to_string(rows_.size()) + " libraries in \"" + effectiveLibsRoot() + "\""
-		+ (toolchain_ == "msvc" ? std::string() : " (toolchain " + toolchain_ + ")") + ".", 2);
+		+ (isDefaultToolchain(toolchain_) ? std::string() : " (toolchain " + toolchain_ + ")") + ".", 2);
 	if (toolchain_ == "msvc") {
 		appendLogLine("[NOTE] x64/x86 check verifies at least one .lib/.dll file exists in each Release/Debug lib/dll folder (heuristic: 'probably OK', not a full symbol/ABI guarantee).", 0);
 	}
@@ -1461,13 +1540,25 @@ void DependencyDoctorPanel::runBatchTasks(const std::vector<std::string>& libIds
 					CallAfter([this, id]() { appendLogLine("[SKIP] " + id + " already downloaded.", 3); });
 				}
 				else {
+#ifdef _WIN32
 					const fs::path bat = fs::path(creatorRoot) / "tools" / ("download_" + id + ".bat");
 					if (fs::is_regular_file(bat, ec)) {
 						const std::string cmd = "cmd /c \"set LIBS_ROOT=" + rootDir + "&& set PREBUILDS_ROOT=" + preRoot + "&& call \"" + bat.string() + "\" \"" + rootDir + "\" -y" + tcArg + "\"";
 						CallAfter([this, cmd]() { appendLogLine("> " + cmd, 1); });
 						runCommandStreaming(cmd, (fs::path(creatorRoot) / "tools").string());
 					}
-					else if (!lib->url.empty()) {
+					else
+#else
+					const fs::path sh = fs::path(creatorRoot) / "tools" / ("download_" + id + ".sh");
+					if (fs::is_regular_file(sh, ec)) {
+						const std::string cmd = "LIBS_ROOT=\"" + rootDir + "\" PREBUILDS_ROOT=\"" + preRoot + "\" bash \"" + sh.string() + "\" \"" + rootDir + "\" -y";
+						CallAfter([this, cmd]() { appendLogLine("> " + cmd, 1); });
+						runCommandStreaming(cmd, (fs::path(creatorRoot) / "tools").string());
+					}
+					else
+#endif
+					if (!lib->url.empty()) {
+						fs::create_directories(preRoot, ec);
 						const fs::path dest = fs::path(preRoot) / id;
 						std::string cmd = fs::is_directory(dest / ".git", ec)
 							? ("git -C \"" + dest.string() + "\" pull --ff-only")
@@ -1490,6 +1581,7 @@ void DependencyDoctorPanel::runBatchTasks(const std::vector<std::string>& libIds
 					CallAfter([this, id]() { appendLogLine("[SKIP] " + id + " already built (all expected targets present).", 3); });
 				}
 				else {
+#ifdef _WIN32
 					const fs::path bat = fs::path(creatorRoot) / "tools" / ("build_" + id + ".bat");
 					if (fs::is_regular_file(bat, ec)) {
 						const std::string forceFlag = force ? " --force" : "";
@@ -1532,6 +1624,41 @@ void DependencyDoctorPanel::runBatchTasks(const std::vector<std::string>& libIds
 							CallAfter([this, id]() { appendLogLine("[WARN] No build script or CMakeLists.txt for " + id, 3); });
 						}
 					}
+#else
+					const fs::path sh = fs::path(creatorRoot) / "tools" / ("build_" + id + ".sh");
+					const fs::path src = fs::path(preRoot) / id;
+					const fs::path outDir = fs::path(outRoot) / (lib->folder.empty() ? id : lib->folder);
+					if (fs::is_regular_file(sh, ec)) {
+						const std::string jobsStr = std::to_string(jobs);
+						const std::string cmd = "LIBS_ROOT=\"" + rootDir + "\" PREBUILDS_ROOT=\"" + preRoot
+							+ "\" WXAC_BUILD_JOBS=" + jobsStr + " CMAKE_BUILD_PARALLEL_LEVEL=" + jobsStr
+							+ " bash \"" + sh.string() + "\" \"" + outDir.string() + "\" \"" + toolchain_ + "\" " + jobsStr;
+						CallAfter([this, cmd]() { appendLogLine("> " + cmd, 1); });
+						runCommandStreaming(cmd, (fs::path(creatorRoot) / "tools").string());
+					}
+					else if (lib->buildType == "header-only") {
+						const fs::path incSrc = fs::is_directory(src / "include", ec) ? (src / "include") : src;
+						fs::create_directories(outDir / "include", ec);
+						fs::copy(incSrc, outDir / "include", fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
+						CallAfter([this, id, ec]() {
+							appendLogLine(ec ? ("[ERROR] Header copy failed for " + id + ": " + ec.message())
+								: ("[OK] Installed header-only " + id), ec ? 4 : 2);
+						});
+					}
+					else {
+						const fs::path genericSh = fs::path(creatorRoot) / "tools" / "build_lib_linux.sh";
+						if (fs::is_regular_file(genericSh, ec) && fs::is_directory(src, ec)) {
+							const std::string cmd = "bash \"" + genericSh.string() + "\" \"" + src.string()
+								+ "\" \"" + outDir.string() + "\" \"" + toolchain_ + "\" " + std::to_string(jobs)
+								+ (lib->cmakeArgs.empty() ? std::string() : (" " + lib->cmakeArgs));
+							CallAfter([this, cmd]() { appendLogLine("> " + cmd, 1); });
+							runCommandStreaming(cmd, src.string());
+						}
+						else {
+							CallAfter([this, id]() { appendLogLine("[WARN] Source folder or build_lib_linux.sh missing for " + id, 3); });
+						}
+					}
+#endif
 				}
 			}
 
@@ -2642,8 +2769,41 @@ int DependencyDoctorPanel::runCommandStreaming(const std::string& cmdLine, const
 	CloseHandle(readPipe);
 	return static_cast<int>(exitCode);
 #else
-	(void)cmdLine; (void)workDir; (void)capturedOut;
-	return -1;
+	std::string fullCmd = cmdLine;
+	std::error_code dirEc;
+	if (!workDir.empty() && fs::is_directory(workDir, dirEc)) {
+		fullCmd = "cd \"" + workDir + "\" && " + cmdLine;
+	}
+	fullCmd += " 2>&1";
+	FILE* fp = popen(fullCmd.c_str(), "r");
+	if (!fp) {
+		CallAfter([this, cmdLine]() {
+			appendLogLine("[ERROR] Failed to launch: " + cmdLine, 4);
+		});
+		return -1;
+	}
+	char buf[1024];
+	std::string pending;
+	while (fgets(buf, sizeof(buf), fp) != nullptr) {
+		if (cancelRequested_.load()) break;
+		if (capturedOut) *capturedOut += buf;
+		pending += buf;
+		size_t pos = 0;
+		while ((pos = pending.find('\n')) != std::string::npos) {
+			std::string line = pending.substr(0, pos);
+			if (!line.empty() && line.back() == '\r') line.pop_back();
+			pending.erase(0, pos + 1);
+			if (!capturedOut) {
+				CallAfter([this, line]() { appendLogLine(line, 0); });
+			}
+		}
+	}
+	if (!pending.empty() && !capturedOut) {
+		CallAfter([this, pending]() { appendLogLine(pending, 0); });
+	}
+	const int status = pclose(fp);
+	if (status == -1) return -1;
+	return WIFEXITED(status) ? WEXITSTATUS(status) : status;
 #endif
 }
 
@@ -2669,20 +2829,32 @@ void DependencyDoctorPanel::setBusy(bool busy) {
 // ---------------------------------------------------------------------------
 
 std::string DependencyDoctorPanel::toolchainsIniPath() const {
-	// Same lookup order as tools\check_compilers.bat and tools\toolchain.bat.
+	// Same lookup order as tools/check_compilers.bat or tools/check_compilers.sh.
 	const std::string custom = envValue("WXAC_TOOLCHAINS_INI");
 	if (!custom.empty()) return custom;
+#ifdef _WIN32
 	const std::string localAppData = envValue("LOCALAPPDATA");
 	if (!localAppData.empty()) return (fs::path(localAppData) / "wxAppCreator" / "toolchains.ini").string();
+#else
+	const std::string xdg = envValue("XDG_CONFIG_HOME");
+	if (!xdg.empty()) return (fs::path(xdg) / "wxAppCreator" / "toolchains.ini").string();
+	const std::string home = envValue("HOME");
+	if (!home.empty()) return (fs::path(home) / ".config" / "wxAppCreator" / "toolchains.ini").string();
+#endif
 	return (fs::path(root_) / "tools" / "toolchains.ini").string();
 }
 
 void DependencyDoctorPanel::loadToolchainAvailability() {
-	availableToolchains_.assign(1, "msvc"); // MSVC stays selectable: it is the existing default
+#ifdef _WIN32
+	const std::string defTc = "msvc";
+#else
+	const std::string defTc = "gcc";
+#endif
+	availableToolchains_.assign(1, defTc);
 	const auto ini = readIniFile(toolchainsIniPath());
 	for (const auto& t : kToolchains) {
 		const std::string id = t.id;
-		if (id == "msvc") continue;
+		if (id == defTc) continue;
 		const auto it = ini.find(id);
 		if (it == ini.end()) continue;
 		const auto found = it->second.find("found");
@@ -2709,20 +2881,25 @@ void DependencyDoctorPanel::updateToolchainControls() {
 
 std::string DependencyDoctorPanel::effectiveLibsRoot() const {
 	const std::string r = libsRoot();
-	if (r.empty() || toolchain_ == "msvc") return r;
+	if (r.empty() || isDefaultToolchain(toolchain_)) return r;
 	return r + "_" + toolchain_;
 }
 
 std::string DependencyDoctorPanel::toolchainArg() const {
-	return toolchain_ == "msvc" ? std::string() : (" --toolchain " + toolchain_);
+	return isDefaultToolchain(toolchain_) ? std::string() : (" --toolchain " + toolchain_);
 }
 
 void DependencyDoctorPanel::setToolchain(const std::string& id) {
-	std::string want = isKnownToolchain(id) ? id : std::string("msvc");
+#ifdef _WIN32
+	const std::string defTc = "msvc";
+#else
+	const std::string defTc = "gcc";
+#endif
+	std::string want = isKnownToolchain(id) ? id : defTc;
 	if (std::find(availableToolchains_.begin(), availableToolchains_.end(), want) == availableToolchains_.end()) {
-		appendLogLine("[WARN] Toolchain \"" + want + "\" was not found by check_compilers.bat; using MSVC. "
+		appendLogLine("[WARN] Toolchain \"" + want + "\" was not found; using " + defTc + ". "
 			"Use \"Check compilers\" after installing it.", 3);
-		want = "msvc";
+		want = defTc;
 	}
 	const bool changed = (want != toolchain_);
 	toolchain_ = want;
@@ -2735,7 +2912,7 @@ void DependencyDoctorPanel::onToolchainRadio(const std::string& id) {
 	toolchain_ = id;
 	updateToolchainControls();
 	if (cb_.onToolchainChanged) cb_.onToolchainChanged(toolchain_);
-	appendLogLine("[OK] Toolchain: " + toolchain_ + (toolchain_ == "msvc" ? std::string()
+	appendLogLine("[OK] Toolchain: " + toolchain_ + (isDefaultToolchain(toolchain_) ? std::string()
 		: " - libraries go to \"" + effectiveLibsRoot() + "\""), 2);
 	scanAll();
 }
@@ -2745,15 +2922,20 @@ void DependencyDoctorPanel::onCheckCompilersClicked(wxCommandEvent&) {
 		wxMessageBox("Another task is currently running.", "Dependency Doctor", wxOK | wxICON_INFORMATION, this);
 		return;
 	}
-	const fs::path bat = fs::path(root_) / "tools" / "check_compilers.bat";
+#ifdef _WIN32
+	const fs::path script = fs::path(root_) / "tools" / "check_compilers.bat";
+	const std::string cmd = "cmd /c \"\"" + script.string() + "\"\"";
+#else
+	const fs::path script = fs::path(root_) / "tools" / "check_compilers.sh";
+	const std::string cmd = "bash \"" + script.string() + "\"";
+#endif
 	std::error_code ec;
-	if (!fs::is_regular_file(bat, ec)) {
-		wxMessageBox("Not found: " + wxString::FromUTF8(bat.string()), "Check compilers", wxOK | wxICON_ERROR, this);
+	if (!fs::is_regular_file(script, ec)) {
+		wxMessageBox("Not found: " + wxString::FromUTF8(script.string()), "Check compilers", wxOK | wxICON_ERROR, this);
 		return;
 	}
 	if (worker_.joinable()) worker_.join();
 	setBusy(true);
-	const std::string cmd = "cmd /c \"\"" + bat.string() + "\"\"";
 	const std::string workDir = (fs::path(root_) / "tools").string();
 	appendLogLine("> " + cmd, 1);
 
@@ -2763,8 +2945,13 @@ void DependencyDoctorPanel::onCheckCompilersClicked(wxCommandEvent&) {
 		CallAfter([this, rc, out]() {
 			loadToolchainAvailability();
 			if (std::find(availableToolchains_.begin(), availableToolchains_.end(), toolchain_) == availableToolchains_.end()) {
-				appendLogLine("[WARN] Toolchain " + toolchain_ + " is no longer available; using MSVC.", 3);
-				toolchain_ = "msvc";
+#ifdef _WIN32
+				const std::string defTc = "msvc";
+#else
+				const std::string defTc = "gcc";
+#endif
+				appendLogLine("[WARN] Toolchain " + toolchain_ + " is no longer available; using " + defTc + ".", 3);
+				toolchain_ = defTc;
 				if (cb_.onToolchainChanged) cb_.onToolchainChanged(toolchain_);
 				scanAll();
 			}
@@ -2774,7 +2961,7 @@ void DependencyDoctorPanel::onCheckCompilersClicked(wxCommandEvent&) {
 			appendLogLine(rc == 0 ? ("[OK] Compiler check finished. Available: " + avail + ".")
 				: ("[WARN] Compiler check returned " + std::to_string(rc) + ". Available: " + avail + "."), rc == 0 ? 2 : 3);
 			showCompilerReport(out.empty()
-				? std::string("check_compilers.bat produced no output (it runs on Windows only).")
+				? std::string("Compiler check produced no output.")
 				: out);
 		});
 	});
@@ -2820,7 +3007,7 @@ bool DependencyDoctorPanel::isProcessElevated() {
 	CloseHandle(token);
 	return ok && elev.TokenIsElevated != 0;
 #else
-	return false;
+	return (geteuid() == 0);
 #endif
 }
 
@@ -2848,8 +3035,9 @@ std::string DependencyDoctorPanel::readRegistryEnv(bool machineScope, const std:
 	while (!buf.empty() && buf.back() == L'\0') buf.pop_back();
 	return wxString(buf).ToUTF8().data();
 #else
-	(void)machineScope; (void)name;
-	return {};
+	const std::string fromFile = readLinuxEnvVarFromFile(linuxEnvFilePath(machineScope), name);
+	if (!fromFile.empty()) return fromFile;
+	return machineScope ? std::string() : envValue(name.c_str());
 #endif
 }
 
@@ -2878,8 +3066,37 @@ bool DependencyDoctorPanel::writeRegistryEnv(bool machineScope, const std::strin
 		SMTO_ABORTIFHUNG, 500, nullptr);
 	return true;
 #else
-	(void)machineScope; (void)name; (void)value;
-	err = "Not supported on this OS";
-	return false;
+	const fs::path envFile = linuxEnvFilePath(machineScope);
+	std::error_code ec;
+	fs::create_directories(envFile.parent_path(), ec);
+	std::vector<std::string> lines;
+	const std::string prefix = "export " + name + "=";
+	bool replaced = false;
+	{
+		std::ifstream in(envFile);
+		std::string line;
+		while (std::getline(in, line)) {
+			if (trimAscii(line).rfind(prefix, 0) == 0) {
+				if (!replaced) {
+					lines.push_back(prefix + "\"" + value + "\"");
+					replaced = true;
+				}
+			} else {
+				lines.push_back(line);
+			}
+		}
+	}
+	if (!replaced) lines.push_back(prefix + "\"" + value + "\"");
+	{
+		std::ofstream out(envFile, std::ios::trunc);
+		if (!out) {
+			err = "Failed to write " + envFile.string();
+			return false;
+		}
+		for (const auto& l : lines) out << l << "\n";
+	}
+	setenv(name.c_str(), value.c_str(), 1);
+	if (!machineScope) ensureShellProfileSourcesEnv(envFile);
+	return true;
 #endif
 }

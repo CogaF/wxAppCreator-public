@@ -2,6 +2,10 @@
 
 Version `MAJOR.MINOR.PATCH`, `cN` = commit number (`git rev-list --count HEAD` - 1).
 
+## 0.11.0 - unreleased
+- c149: Add Linux support in `DependencyDoctorPanel` (`gcc`/`clang` toolchains, `tools/check_compilers.sh`, `tools/build_lib_linux.sh`, `~/.config/wxAppCreator/env.sh` persistence, POSIX process streaming) and cross-platform `VC_*` library resolution in `Generator` (`CMakeLists.txt`, VS Code `.vscode/*.json`, Code::Blocks `.cbp`).
+- c148: Fix Tree-sitter API compatibility (`ts_parser_language`/`ts_parser_reset`) in `SystemsPerfShowcasePanel.h`.
+
 ## 0.10.5 - unreleased
 - c147: Fix Tesseract OCR dangling-pointer crash in `OpenCvShowcasePanel.h`, fix OpenCV 3D graph coordinate occlusion in `MathShowcasePanel.h`, and upgrade stub showcase demos (GLEW, FreeGLUT, GLFW, SDL3, FFmpeg, IXWebSocket, Paho MQTT, mimalloc, Tree-sitter).
 

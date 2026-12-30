@@ -178,8 +178,13 @@ private:
 	std::string batchStageLabel_;
 	wxButton* checkCompilersBtn_ = nullptr;
 	std::vector<std::pair<std::string, wxRadioButton*>> toolchainRadios_;
+#ifdef _WIN32
 	std::vector<std::string> availableToolchains_{ "msvc" };
 	std::string toolchain_ = "msvc";
+#else
+	std::vector<std::string> availableToolchains_{ "gcc" };
+	std::string toolchain_ = "gcc";
+#endif
 	std::atomic<bool> lowPriorityBuild_{ true };
 	std::atomic<uint64_t> buildAffinityMask_{ 0 };
 
