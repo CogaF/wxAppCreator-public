@@ -1,0 +1,10 @@
+wxAppCreator & wxAppTemplate (skeleton)
+Copyright (C) 2026 Fation Coga
+Licensed under the Mozilla Public License, v. 2.0 (MPL-2.0): https://mozilla.org/MPL/2.0/
+
+This product includes software and build templates developed by Fation Coga
+(wxAppCreator / wxAppTemplate).
+
+If you distribute applications or modified template files built with wxAppCreator,
+retain this attribution notice and comply with the license obligations of any
+third-party libraries included in your build (see THIRD-PARTY-NOTICES.md).

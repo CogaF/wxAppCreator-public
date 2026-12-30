@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2026 Fation Coga
- * SPDX-License-Identifier: LicenseRef-Proprietary
- * This file is part of wxAppCreator (private source; see LICENSE.md).
+ * SPDX-License-Identifier: MPL-2.0
+ * This file is part of wxAppCreator (see LICENSE.md).
  */
 
 #include "Licenses.h"

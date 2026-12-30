@@ -2,6 +2,9 @@
 
 Version `MAJOR.MINOR.PATCH`, `cN` = commit number (`git rev-list --count HEAD` - 1).
 
+## 0.11.2 - unreleased
+- c151: Switch `wxAppCreator` (`creator/`, `engine/`) and `skeleton/` (`wxAppTemplate`) to `MPL-2.0`, add `NOTICE` attribution file, update `CreatorAboutDialog`, and emit `NOTICE` in generated projects via `Generator.cpp`.
+
 ## 0.11.1 - unreleased
 - c150: Skip LLVM `IRBuilder` execution in MSVC Debug builds in `SystemsPerfShowcasePanel.h` to prevent Release-only LLVM ABI/CRT crash during app startup.
 

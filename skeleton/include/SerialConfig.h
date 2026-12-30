@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 Fation Coga
- * SPDX-License-Identifier: LGPL-3.0-or-later
+ * SPDX-License-Identifier: MPL-2.0
  * This file is part of Template App - see COPYING and COPYING.LESSER.
  */
 

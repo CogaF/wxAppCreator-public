@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Fation Coga
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 #
 # Makes the application icon: two words, the first green over the second red, bold, on a
 # transparent background (the same style as GP_Rec's "GP" over "REC"). The template's own icon is

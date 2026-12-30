@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2026 Fation Coga
- * SPDX-License-Identifier: LicenseRef-Proprietary
- * This file is part of wxAppCreator (private source; see LICENSE.md).
+ * SPDX-License-Identifier: MPL-2.0
+ * This file is part of wxAppCreator (see LICENSE.md).
  */
 
 #include "Generator.h"
@@ -179,6 +179,22 @@ namespace Engine {
 			}
 			return "# License\n\nCopyright (C) " + cfg.year + " " + holder + ".\nSPDX-License-Identifier: " +
 				cfg.licenseSpdx + "\n";
+		}
+
+		std::string buildNoticeFile(const ProjectConfig& cfg) {
+			const std::string holder = cfg.author.empty() ? cfg.appName : cfg.author;
+			return "NOTICE\n\n"
+				+ cfg.appName + " - Copyright (C) " + cfg.year + " " + holder + "\n"
+				"Project License (SPDX): " + cfg.licenseSpdx + "\n\n"
+				"This project was generated using wxAppCreator and builds upon the\n"
+				"wxAppTemplate (skeleton) kit by Fation Coga, licensed under the\n"
+				"Mozilla Public License, v. 2.0 (MPL-2.0): https://mozilla.org/MPL/2.0/\n\n"
+				"Obligations:\n"
+				"  1. Retain this NOTICE attribution when distributing this software or template.\n"
+				"  2. Modifications to existing MPL-2.0 template files must remain under MPL-2.0;\n"
+				"     your own application files may use any license (including commercial).\n"
+				"  3. Comply with the licenses of all enabled third-party libraries\n"
+				"     (see THIRD-PARTY-NOTICES.md).\n";
 		}
 
 		std::string pruneSln(const std::string& sln, const std::set<std::string>& keptKeys) {
@@ -3224,6 +3240,7 @@ inline void PopulateTabs(wxNotebook* book) {
 				rep.errors.push_back("write failed: " + relStr);
 		};
 		emit("LICENSE.md", buildLicenseFile(cfg));
+		emit("NOTICE", buildNoticeFile(cfg));
 		if (hasVS) {
 			emit(vsPrefix + "Directory.Build.props", buildDirectoryBuildProps(catalog, rep.resolution, cfg, vsRelUpWin));
 			emit(vsPrefix + "Directory.Build.targets", buildDirectoryBuildTargets(catalog, rep.resolution, cfg));

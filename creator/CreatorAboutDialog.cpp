@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2026 Fation Coga
- * SPDX-License-Identifier: LicenseRef-Proprietary
- * This file is part of wxAppCreator (private source; see LICENSE.md).
+ * SPDX-License-Identifier: MPL-2.0
+ * This file is part of wxAppCreator (see LICENSE.md).
  */
 
 #include "CreatorAboutDialog.h"
@@ -92,7 +92,7 @@ CreatorAboutDialog::CreatorAboutDialog(wxWindow* parent, const std::string& crea
 		titleCol->Add(new wxStaticText(page, wxID_ANY, "Version " + wxString::FromUTF8(ver) +
 			"  (" __DATE__ ")"), 0, wxBOTTOM, 4);
 		titleCol->Add(new wxStaticText(page, wxID_ANY,
-			"Copyright (C) 2026 Fation Coga. All rights reserved."), 0);
+			"Copyright (C) 2026 Fation Coga (MPL-2.0)."), 0);
 		hdr->Add(titleCol, 1, wxALIGN_CENTER_VERTICAL);
 		sizer->Add(hdr, 0, wxEXPAND | wxALL, 14);
 
@@ -117,7 +117,7 @@ CreatorAboutDialog::CreatorAboutDialog(wxWindow* parent, const std::string& crea
 		grid->Add(new wxStaticText(page, wxID_ANY, "Author:"));
 		grid->Add(new wxStaticText(page, wxID_ANY, "Fation Coga"));
 		grid->Add(new wxStaticText(page, wxID_ANY, "License:"));
-		grid->Add(new wxStaticText(page, wxID_ANY, "Proprietary (All rights reserved)"));
+		grid->Add(new wxStaticText(page, wxID_ANY, "Mozilla Public License 2.0 (MPL-2.0)"));
 		grid->Add(new wxStaticText(page, wxID_ANY, "Repository:"));
 		grid->Add(new wxHyperlinkCtrl(page, wxID_ANY, "https://github.com/CogaF/wxAppCreator",
 			"https://github.com/CogaF/wxAppCreator"));

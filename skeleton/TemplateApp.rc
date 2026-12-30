@@ -1,5 +1,5 @@
 // Copyright (C) 2026 Fation Coga
-// SPDX-License-Identifier: LGPL-3.0-or-later
+// SPDX-License-Identifier: MPL-2.0
 
 // Template App.exe resources: the application icon (art\app.ico, made by art\make-icon.ps1 - the
 // template's is "TEMP" over "LATE") and the standard wxWidgets resources (default icons, cursors).

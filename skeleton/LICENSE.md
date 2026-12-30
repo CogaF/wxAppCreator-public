@@ -2,23 +2,16 @@
 
 Copyright (C) 2026 Fation Coga
 
-This program is free software: you can redistribute it and/or modify it under the terms of the
-GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of
-the License, or (at your option) any later version.
+This Source Code Form is subject to the terms of the **Mozilla Public License, v. 2.0** (`MPL-2.0`).
+If a copy of the MPL was not distributed with this file, you can obtain one at <https://mozilla.org/MPL/2.0/>.
 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
-even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser
-General Public License for more details.
+SPDX-License-Identifier: `MPL-2.0`
 
-The full texts are in this folder: [COPYING.LESSER](COPYING.LESSER) (GNU LGPL v3) and
-[COPYING](COPYING) (GNU GPL v3, which the LGPL v3 builds on).
-
-SPDX-License-Identifier: `LGPL-3.0-or-later`
+Projects generated from this kit may add their own application files under any license (including commercial/proprietary), provided modifications to existing `MPL-2.0` template files remain under `MPL-2.0`, attribution to `wxAppCreator` / `wxAppTemplate` (`NOTICE`) is retained, and all third-party library obligations are respected.
 
 ## Third-party components
 
-Projects built from this kit link the following libraries, each under its own licence, all
-compatible with the LGPL v3:
+Projects built from this kit link the following base libraries, each under its own licence:
 
 | Component | Licence | Source |
 |---|---|---|

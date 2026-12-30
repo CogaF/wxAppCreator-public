@@ -44,4 +44,4 @@ However, the **ready-to-use prebuilt C++ library pack** (`wxAppCreator-libs.7z`,
 `MAJOR.MINOR.PATCH[-PRERELEASE]+<commit_number>` where `<commit_number>` is `git rev-list --count HEAD - 1`.
 
 ## License
-Proprietary - Copyright (C) 2026 Fation Coga, all rights reserved. See [LICENSE.md](LICENSE.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Mozilla Public License 2.0 (`MPL-2.0`) - Copyright (C) 2026 Fation Coga. See [LICENSE.md](LICENSE.md), [NOTICE](NOTICE), and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
