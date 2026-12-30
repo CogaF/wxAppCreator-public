@@ -433,12 +433,11 @@ namespace ModuleShowcase::SystemsPerfUI {
 			{
 				TSParser* parser = ts_parser_new();
 				if (parser) {
-					ts_parser_set_timeout_micros(parser, 50000);
-					const uint64_t tmo = ts_parser_timeout_micros(parser);
 					ts_parser_reset(parser);
+					const TSLanguage* lang = ts_parser_language(parser);
 					ss << "[Tree-sitter] parser created OK (ABI v" << TREE_SITTER_LANGUAGE_VERSION
 					   << ", min_compat=" << TREE_SITTER_MIN_COMPATIBLE_LANGUAGE_VERSION
-					   << ", timeout_us=" << tmo << ")\n";
+					   << ", lang=" << (lang ? "set" : "none") << ")\n";
 					ts_parser_delete(parser);
 				}
 			}
