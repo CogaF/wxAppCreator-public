@@ -269,12 +269,16 @@ namespace ModuleShowcase::SystemsPerfUI {
 			ss << "[oneTBB] not enabled/installed\n";
 #endif
 #ifdef SHOWCASE_HAS_ABSEIL
+#if defined(_MSC_VER) && defined(_DEBUG)
+			ss << absl::StrFormat("[Abseil] StrFormat OK (flat_hash_map skipped in MSVC Debug to avoid Release Abseil ABI mismatch).\n");
+#else
 			{
 				absl::flat_hash_map<std::string, int> m;
 				m["alpha"] = 100;
 				m["beta"] = 200;
 				ss << absl::StrFormat("[Abseil] flat_hash_map size=%zu sum=%d\n", m.size(), m["alpha"] + m["beta"]);
 			}
+#endif
 #else
 			ss << "[Abseil] not enabled/installed\n";
 #endif

@@ -2,6 +2,9 @@
 
 Version `MAJOR.MINOR.PATCH`, `cN` = commit number (`git rev-list --count HEAD` - 1).
 
+## 0.11.3 - unreleased
+- c152: Skip `absl::flat_hash_map` in MSVC Debug builds in `SystemsPerfShowcasePanel.h` to prevent `raw_hash_set.h` assertion from Release-only Abseil/Ceres ABI mismatch on startup.
+
 ## 0.11.2 - unreleased
 - c151: Switch `wxAppCreator` (`creator/`, `engine/`) and `skeleton/` (`wxAppTemplate`) to `MPL-2.0`, add `NOTICE` attribution file, update `CreatorAboutDialog`, and emit `NOTICE` in generated projects via `Generator.cpp`.
 
