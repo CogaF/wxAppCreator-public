@@ -1781,6 +1781,9 @@ namespace ModuleShowcase::CadPhysicsMediaUI {
 			std::ostringstream ss;
 			ss << "=== Optimization, Scientific Data & Multimedia ===\n";
 #ifdef SHOWCASE_HAS_CERES
+#if defined(_MSC_VER) && defined(_DEBUG)
+			ss << "[Ceres Solver] skipped in MSVC Debug build (Ceres/Abseil libs are Release /MD; run Release config to execute).\n";
+#else
 			{
 				double x = 0.5;
 				ceres::Problem problem;
@@ -1791,6 +1794,7 @@ namespace ModuleShowcase::CadPhysicsMediaUI {
 				ceres::Solve(opts, &problem, &summary);
 				ss << "[Ceres Solver] minimized (10-x)^2 -> x=" << x << " finalCost=" << summary.final_cost << "\n";
 			}
+#endif
 #else
 			ss << "[Ceres Solver] not enabled/installed\n";
 #endif

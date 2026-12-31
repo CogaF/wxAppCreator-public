@@ -2,6 +2,9 @@
 
 Version `MAJOR.MINOR.PATCH`, `cN` = commit number (`git rev-list --count HEAD` - 1).
 
+## 0.11.4 - unreleased
+- c153: Skip `ceres::Problem` in MSVC Debug builds in `CadPhysicsMediaShowcasePanel.h` to prevent Release-only Ceres/Abseil `raw_hash_set.h` assertions and `~ProblemImpl()` crash on startup.
+
 ## 0.11.3 - unreleased
 - c152: Skip `absl::flat_hash_map` in MSVC Debug builds in `SystemsPerfShowcasePanel.h` to prevent `raw_hash_set.h` assertion from Release-only Abseil/Ceres ABI mismatch on startup.
 
