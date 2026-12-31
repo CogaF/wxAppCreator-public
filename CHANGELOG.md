@@ -2,6 +2,9 @@
 
 Version `MAJOR.MINOR.PATCH`, `cN` = commit number (`git rev-list --count HEAD` - 1).
 
+## 0.11.6 - unreleased
+- c155: Mark `yara` (`libyara64.lib`) as `x64Only` in `libraries/yara.json` so Win32 builds skip it cleanly instead of failing with `LNK1181`.
+
 ## 0.11.5 - unreleased
 - c154: Guard `ceres/ceres.h` on `__has_include(<absl/log/absl_check.h>)` in `CadPhysicsMediaShowcasePanel.h` and mark `ceres` as `x64Only` (requiring `abseil`) in `libraries/ceres.json` to fix Win32 builds.
 
