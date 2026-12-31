@@ -2,6 +2,9 @@
 
 Version `MAJOR.MINOR.PATCH`, `cN` = commit number (`git rev-list --count HEAD` - 1).
 
+## 0.11.7 - unreleased
+- c156: Mark `whisper_cpp` as `x64Only` in `libraries/whisper_cpp.json` and guard `WhisperHelper.cpp` against `_M_IX86` so Win32 builds link cleanly.
+
 ## 0.11.6 - unreleased
 - c155: Mark `yara` (`libyara64.lib`) as `x64Only` in `libraries/yara.json` so Win32 builds skip it cleanly instead of failing with `LNK1181`.
 

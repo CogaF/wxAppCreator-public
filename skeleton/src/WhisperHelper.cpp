@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <sstream>
 
-#if defined(APP_WITH_WHISPER_CPP) && __has_include(<whisper.h>)
+#if defined(APP_WITH_WHISPER_CPP) && __has_include(<whisper.h>) && !defined(_M_IX86)
 #ifdef _MSC_VER
 #pragma warning(push, 0)
 #pragma warning(disable: 4100 4127 4146 4244 4245 4267 4458 4702 4706 4996)

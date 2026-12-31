@@ -15,5 +15,6 @@
     "envvar",
     "binaries",
     "sources"
-  ]
+  ],
+  "x64Only": true
 }
