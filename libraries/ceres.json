@@ -17,6 +17,8 @@
     "sources"
   ],
   "requires": [
-    "eigen"
-  ]
+    "eigen",
+    "abseil"
+  ],
+  "x64Only": true
 }

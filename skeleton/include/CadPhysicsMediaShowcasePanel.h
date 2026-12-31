@@ -121,7 +121,7 @@
 #define SHOWCASE_HAS_JOLT 1
 #endif
 
-#if defined(APP_WITH_CERES) && __has_include(<ceres/ceres.h>) && __has_include(<Eigen/Dense>)
+#if defined(APP_WITH_CERES) && __has_include(<ceres/ceres.h>) && __has_include(<Eigen/Dense>) && __has_include(<absl/log/absl_check.h>)
 #ifndef CERES_STATIC_DEFINE
 #define CERES_STATIC_DEFINE 1
 #endif

@@ -2,6 +2,9 @@
 
 Version `MAJOR.MINOR.PATCH`, `cN` = commit number (`git rev-list --count HEAD` - 1).
 
+## 0.11.5 - unreleased
+- c154: Guard `ceres/ceres.h` on `__has_include(<absl/log/absl_check.h>)` in `CadPhysicsMediaShowcasePanel.h` and mark `ceres` as `x64Only` (requiring `abseil`) in `libraries/ceres.json` to fix Win32 builds.
+
 ## 0.11.4 - unreleased
 - c153: Skip `ceres::Problem` in MSVC Debug builds in `CadPhysicsMediaShowcasePanel.h` to prevent Release-only Ceres/Abseil `raw_hash_set.h` assertions and `~ProblemImpl()` crash on startup.
 
