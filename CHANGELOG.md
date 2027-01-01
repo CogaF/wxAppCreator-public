@@ -2,6 +2,9 @@
 
 Version `MAJOR.MINOR.PATCH`, `cN` = commit number (`git rev-list --count HEAD` - 1).
 
+## 0.11.8 - unreleased
+- c157: Add `installer/build_installer_linux.sh` to build static-wxWidgets Release GUI+CLI `.deb` and `.tar.gz` installers (archiving to `.7z` if ≥ 20 MB) targeting `glibc >= 2.35`, and fix `-Werror=unused-function` on `probeMsvcArchSummary` in `DependencyDoctorPanel.cpp`.
+
 ## 0.11.7 - unreleased
 - c156: Mark `whisper_cpp` as `x64Only` in `libraries/whisper_cpp.json` and guard `WhisperHelper.cpp` against `_M_IX86` so Win32 builds link cleanly.
 

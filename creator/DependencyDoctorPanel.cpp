@@ -140,6 +140,7 @@ namespace {
 		return false;
 	}
 
+#ifdef _WIN32
 	std::string probeMsvcArchSummary(const fs::path& baseDir, bool x64Only) {
 		auto hasAny = [&](std::initializer_list<fs::path> dirs, const char* ext1, const char* ext2 = nullptr) -> bool {
 			for (const auto& d : dirs) {
@@ -171,6 +172,7 @@ namespace {
 		if (x64Hits == 0 && x86Hits > 0) return "x64:0/4 x86:" + std::to_string(x86Hits) + "/4 no x64";
 		return "x64:" + std::to_string(x64Hits) + "/4 x86:" + std::to_string(x86Hits) + "/4 partial";
 	}
+#endif
 
 	std::string defaultLibsRootForStartup(const std::string& initialLibsRoot) {
 		if (!initialLibsRoot.empty()) return initialLibsRoot;
